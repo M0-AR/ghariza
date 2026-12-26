@@ -1,6 +1,7 @@
 """Ghariza /v1/systemone server (same request/response shape as the eval client expects).
 
 python3 -m ghariza.serve --ckpt runs/pilot/final --port 18100
+python3 -m ghariza.serve --ckpt weights/ghariza-v6 --device cpu   # no GPU: same answers, slower
 """
 from __future__ import annotations
 
@@ -31,8 +32,12 @@ class Req(BaseModel):
 
 
 class Engine:
-    def __init__(self, ckpt: str, cache_size: int = 200_000, rerank_k: int = 10, base: str | None = None):
-        self.m = Ghariza.load(ckpt, base_dir=base)
+    def __init__(self, ckpt: str, cache_size: int = 200_000, rerank_k: int = 10, base: str | None = None,
+                 device: str = "cuda"):
+        self.device = device
+        self.m = Ghariza.load(ckpt, base_dir=base, device=device)
+        if device == "cpu":
+            self.m.float()  # most CPUs have no fast bfloat16; fp32 gives the same decisions
         self.rerank_k = rerank_k if self.m.has_rel else 0
         calib = Path(ckpt) / "calib.json"  # written by scripts/calibrate.py from our own held-out data
         cal = json.loads(calib.read_text()) if calib.exists() else {}
@@ -56,7 +61,7 @@ class Engine:
             self.cache.move_to_end((kind, t))
         while len(self.cache) > self.cache_size:
             self.cache.popitem(last=False)
-        return torch.stack([self.cache[(kind, t)] for t in texts]).cuda().float()
+        return torch.stack([self.cache[(kind, t)] for t in texts]).to(self.device).float()
 
     def choose(self, kind: str, state: Any, criteria: dict[str, str]) -> dict[str, Any]:
         qp, lt = (self.m.tool_q, self.m.log_t_tool) if kind == "tool" else (self.m.skill_q, self.m.log_t_skill)
@@ -157,7 +162,7 @@ def make_app(engine: Engine) -> FastAPI:
 
     @app.get("/health")
     def health():
-        return {"status": "ok", "model": "ghariza", "cuda": torch.cuda.is_available()}
+        return {"status": "ok", "model": "ghariza", "cuda": torch.cuda.is_available(), "device": engine.device}
 
     @app.post("/v1/systemone")
     def systemone(req: Req):
@@ -179,9 +184,11 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=18100)
     ap.add_argument("--rerank_k", type=int, default=10, help="0 = first stage only")
     ap.add_argument("--base", default=None, help="base model folder or Hugging Face id (default: the one in ghariza_config.json)")
+    ap.add_argument("--device", choices=("cuda", "cpu"), default="cuda" if torch.cuda.is_available() else "cpu",
+                    help="default: cuda when a GPU is available, else cpu (same answers, slower)")
     a = ap.parse_args()
-    eng = Engine(a.ckpt, rerank_k=a.rerank_k, base=a.base)
-    print(f"reranker: {'top-' + str(eng.rerank_k) if eng.rerank_k else 'off'}, none cut-off {eng.none_cut}, by pool size {eng.none_cut_by_k or '-'}", flush=True)
+    eng = Engine(a.ckpt, rerank_k=a.rerank_k, base=a.base, device=a.device)
+    print(f"device: {a.device}, reranker: {'top-' + str(eng.rerank_k) if eng.rerank_k else 'off'}, none cut-off {eng.none_cut}, by pool size {eng.none_cut_by_k or '-'}", flush=True)
     print("READY", flush=True)
     uvicorn.run(make_app(eng), host=a.host, port=a.port, log_level="warning")
 
