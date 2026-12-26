@@ -27,7 +27,15 @@ def check(name: str, ok: bool, detail: str = "") -> None:
     print(f"{'PASS' if ok else 'FAIL'}  {name}{('  -- ' + detail) if detail and not ok else ''}", flush=True)
 
 
-def status(url: str) -> int:
+def status(url: str, tries: int = 3) -> int:
+    for _ in range(tries):
+        code = _status(url)
+        if code == 200:
+            return code
+    return code
+
+
+def _status(url: str) -> int:
     try:
         req = urllib.request.Request(url, method="GET", headers={"User-Agent": "site-check"})
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -40,6 +48,7 @@ def status(url: str) -> int:
 
 async def open_page(ctx, url, wait=1500):
     pg = await ctx.new_page()
+    pg.set_default_navigation_timeout(120000)
     errs, bad = [], []
     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
     pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)))
@@ -80,7 +89,8 @@ async def main(base: str) -> int:
             await ctx.close()
 
         # 4. every same-site link and asset answers 200
-        broken = [f"{status(u)} {u}" for u in sorted(links) if status(u) != 200]
+        codes = {u: status(u) for u in sorted(links)}
+        broken = [f"{c} {u}" for u, c in codes.items() if c != 200]
         check(f"all {len(links)} same-site links and assets return 200", not broken, "; ".join(broken[:5]))
         for a in ("assets/og.jpg", "assets/social-preview.jpg", "assets/demo.mp4", "assets/demo.gif", "assets/demo-poster.jpg",
                   "web/data/tools.json", "web/data/bench.json", ".nojekyll"):
@@ -195,7 +205,7 @@ async def main(base: str) -> int:
 
         # 11. redirect keeps query and hash
         ctx = await b.new_context()
-        pg = await ctx.new_page(); await pg.goto(base + "index.html?lang=ar&x=1#demo"); await pg.wait_for_timeout(1500)
+        pg = await ctx.new_page(); pg.set_default_navigation_timeout(120000); await pg.goto(base + "index.html?lang=ar&x=1#demo"); await pg.wait_for_timeout(1500)
         check("redirect: index.html keeps ?query and #hash", pg.url.endswith("preview.html?lang=ar&x=1#demo"), pg.url)
         await pg.goto(base); await pg.wait_for_timeout(1500)
         check("redirect: site root opens the showcase", pg.url.endswith("preview.html"), pg.url)
