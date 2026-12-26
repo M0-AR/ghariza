@@ -1,0 +1,40 @@
+name: Commercial request
+description: Fit Ghariza to your tools, or evaluate your agent with our benchmark harness.
+title: "[Commercial]: "
+labels: ["commercial"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** Everyone can read what you write here.
+        Do not include secrets, private data, prices you do not want public, or personal contact details.
+        Describe the need in general terms; we will reply in this issue to agree on a private channel.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you need?
+      options:
+        - Fit Ghariza to our tool catalog / traffic
+        - Evaluate our current agent (tool choice, safety, routing)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: Describe the use case in general terms
+      placeholder: "e.g. customer-support agent with about 300 internal tools, English only"
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Rough number of tools or skills
+      options: ["under 50", "50 to 500", "500 to 5,000", "more than 5,000", "not sure"]
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: Please confirm
+      options:
+        - label: I understand this issue is public and I did not include private information.
+          required: true

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="tools.title">Tool picker · Ghariza</title>
+<meta name="description" content="Replay of real Ghariza v6 decisions on BFCL tool-calling items: which tool fits, or none.">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+<header id="appbar"></header>
+<main id="main" class="appmain">
+  <div class="row"><h1 data-i18n="tools.h1">Tool picker</h1><span class="spacer"></span>
+    <label class="small"><span data-i18n="tools.set">Show</span>
+      <select id="set">
+        <option value="pick" data-i18n="tools.set.pick">One tool fits</option>
+        <option value="none" data-i18n="tools.set.none">No tool fits</option>
+        <option value="parallel" data-i18n="tools.set.parallel">Several tools needed</option>
+        <option value="all" data-i18n="tools.set.all">Everything</option>
+      </select></label>
+    <label class="small"><span data-i18n="filter.result">Result</span>
+      <select id="res"><option value="" data-i18n="filter.any">Any</option><option value="ok" data-i18n="filter.ok">Right</option><option value="bad" data-i18n="filter.bad">Wrong</option></select></label>
+  </div>
+  <div id="note"></div>
+  <details class="help"><summary data-i18n="help.title">How to read this screen</summary><p data-i18n="tools.help"></p></details>
+  <p class="muted small" id="tally"></p>
+  <div class="split"><div class="list" id="list" aria-label="Requests"></div><section id="detail" aria-live="polite"></section></div>
+  <p class="foot-note" data-i18n="tools.foot"></p>
+</main>
+</div>
+<script src="../js/strings.js"></script><script src="../js/i18n.js"></script><script src="../js/app.js"></script>
+<script>
+(async function () {
+  const { data, esc, bars, browser, navButtons, recordedNote, t, fail } = GH;
+  const setEl = document.getElementById("set"), resEl = document.getElementById("res");
+  const q = new URLSearchParams(location.search);
+  if (q.get("set")) setEl.value = q.get("set");
+  document.getElementById("note").innerHTML = recordedNote("tools.src");
+  let items;
+  try { items = await data("tools"); } catch (e) { return fail(document.getElementById("detail"), e); }
+  const filter = it => (setEl.value === "all" || it.kind === setEl.value) && (!resEl.value || (resEl.value === "ok") === it.ok);
+  function tally() {
+    const xs = items.filter(it => setEl.value === "all" || it.kind === setEl.value);
+    document.getElementById("tally").textContent = t("tally", { ok: xs.filter(x => x.ok).length, n: xs.length });
+  }
+  const b = browser({
+    listEl: document.getElementById("list"), detailEl: document.getElementById("detail"), items, filter,
+    label: it => it.request,
+    render: (it, i, n) => {
+      const choiceLabel = it.choice === "__none__" ? t("none.label") : it.choice;
+      const goldLabel = it.gold.map(g => g === "__none__" ? t("none.label") : g).join(", ");
+      const oara = it.oara_choice == null ? "" : `<span class="chip">${t("oara.picked")}: <span class="mono">${esc(it.oara_choice === "__none__" ? t("none.label") : it.oara_choice)}</span></span>`;
+      return `<div class="card">
+        <div class="row small muted"><span class="chip brand">${esc(it.suite)}</span><span class="mono">${esc(it.id)}</span><span class="spacer"></span><span>${it.ms != null ? it.ms.toFixed(0) + " ms" : ""}</span></div>
+        ${it.prior && it.prior.length ? `<p class="small muted en-data">${t("earlier")}: ${esc(it.prior.join(" / ")).slice(0, 400)}</p>` : ""}
+        <p class="request en" dir="auto">${esc(it.request)}</p>
+        <div class="verdict"><span class="chip ${it.ok ? "ok" : "bad"}">${it.ok ? t("ok") : t("miss")}</span>
+          <span>${t("ghariza.picked")}: <b class="mono">${esc(choiceLabel)}</b></span>
+          <span class="muted">${t("answer")}: <span class="mono">${esc(goldLabel)}</span></span>${oara}</div>
+        <h2 class="small" style="margin-top:14px">${t("scores.h", { n: it.scores.length })}</h2>
+        ${bars(it.scores, { choice: it.kind === "parallel" ? null : it.choice, gold: it.gold, desc: it.options, max: 12 })}
+        ${it.kind === "parallel" ? `<p class="small muted">${t("tools.parallelnote", { m: it.gold.length })}</p>` : ""}
+        ${navButtons(i, n)}</div>`;
+    },
+  });
+  [setEl, resEl].forEach(el => el.addEventListener("change", () => { const u = new URL(location); u.searchParams.set("set", setEl.value); history.replaceState(null, "", u.pathname + u.search); tally(); b.redraw(); }));
+  tally(); GH.i18n.onChange(tally);
+})();
+</script>
+</body>
+</html>

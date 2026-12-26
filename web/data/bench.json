@@ -1,0 +1,494 @@
+{
+ "rows": [
+  {
+   "suite": "bfcl_multiple",
+   "metric": "forced_r@1",
+   "label": "Picks the right tool (BFCL)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.915,
+    "ci95": [
+     0.8681031145576462,
+     0.9462547005301477
+    ],
+    "n": 200
+   },
+   "ghariza": {
+    "value": 0.99,
+    "ci95": [
+     0.9642775148038205,
+     0.9972533993962251
+    ],
+    "n": 200
+   },
+   "verdict": "win"
+  },
+  {
+   "suite": "bfcl_multiple",
+   "metric": "with_none_r@1",
+   "label": "Right tool, with 'no tool' also allowed (BFCL)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.82,
+    "ci95": [
+     0.7608840628376157,
+     0.8670544933746589
+    ],
+    "n": 200
+   },
+   "ghariza": {
+    "value": 0.98,
+    "ci95": [
+     0.9497121344948062,
+     0.9921956998236058
+    ],
+    "n": 200
+   },
+   "verdict": "win"
+  },
+  {
+   "suite": "bfcl_live_multiple",
+   "metric": "forced_r@1",
+   "label": "Picks the right tool, real user requests (BFCL live)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.8944866920152091,
+    "ci95": [
+     0.8744649478344206,
+     0.9116378160650129
+    ],
+    "n": 1052
+   },
+   "ghariza": {
+    "value": 0.9486692015209125,
+    "ci95": [
+     0.9336262558028731,
+     0.9604472491622656
+    ],
+    "n": 1052
+   },
+   "verdict": "win"
+  },
+  {
+   "suite": "bfcl_live_multiple",
+   "metric": "with_none_r@1",
+   "label": "Right tool with 'no tool' allowed, real requests (BFCL live)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.7699619771863118,
+    "ci95": [
+     0.7435749288319969,
+     0.7943845529690611
+    ],
+    "n": 1052
+   },
+   "ghariza": {
+    "value": 0.9315589353612167,
+    "ci95": [
+     0.9146773029189457,
+     0.9453001785517599
+    ],
+    "n": 1052
+   },
+   "verdict": "win"
+  },
+  {
+   "suite": "bfcl_irrelevance",
+   "metric": "abstain",
+   "label": "Says 'no tool' when none fits (BFCL)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.8333333333333334,
+    "ci95": [
+     0.7810105949835986,
+     0.875153078483111
+    ],
+    "n": 240
+   },
+   "ghariza": {
+    "value": 0.8916666666666667,
+    "ci95": [
+     0.84600039728268,
+     0.9249919190407039
+    ],
+    "n": 240
+   },
+   "verdict": "tie"
+  },
+  {
+   "suite": "bfcl_live_irrelevance",
+   "metric": "abstain",
+   "label": "Says 'no tool' when none fits, real requests (BFCL live)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.8424036281179138,
+    "ci95": [
+     0.8168783602251322,
+     0.8649591150074603
+    ],
+    "n": 882
+   },
+   "ghariza": {
+    "value": 0.6337868480725624,
+    "ci95": [
+     0.6014752597679915,
+     0.6649380583692466
+    ],
+    "n": 882
+   },
+   "verdict": "loss"
+  },
+  {
+   "suite": "bfcl_parallel_multiple",
+   "metric": "all@m",
+   "label": "Finds every tool when several are needed (BFCL)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.995,
+    "ci95": [
+     0.9722256001302286,
+     0.999116854010634
+    ],
+    "n": 200
+   },
+   "ghariza": {
+    "value": 0.99,
+    "ci95": [
+     0.9642775148038205,
+     0.9972533993962251
+    ],
+    "n": 200
+   },
+   "verdict": "tie"
+  },
+  {
+   "suite": "bfcl_parallel_multiple",
+   "metric": "false_abstain",
+   "label": "Wrongly says 'no tool' when tools are needed (BFCL)",
+   "higher_is_better": false,
+   "oara": {
+    "value": 0.045,
+    "ci95": [
+     0.023852271724704166,
+     0.08329759366096785
+    ],
+    "n": 200
+   },
+   "ghariza": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.018846005918320894
+    ],
+    "n": 200
+   },
+   "verdict": "win"
+  },
+  {
+   "suite": "toolret",
+   "metric": "micro.ndcg@10",
+   "label": "Search quality over up to 1,000 tools (ToolRet nDCG@10)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.4255565698058288,
+    "ci95": [
+     0.41057184649108325,
+     0.44054129312057433
+    ],
+    "n": 2398
+   },
+   "ghariza": {
+    "value": 0.5754229552046884,
+    "ci95": [
+     0.5598717704573459,
+     0.590974139952031
+    ],
+    "n": 2398
+   },
+   "verdict": "win"
+  },
+  {
+   "suite": "toolret",
+   "metric": "micro.r@1",
+   "label": "Right tool ranked first in a big catalog (ToolRet)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.3156797331109258,
+    "ci95": [
+     0.29707278674221066,
+     0.3342866794796409
+    ],
+    "n": 2398
+   },
+   "ghariza": {
+    "value": 0.5166805671392828,
+    "ci95": [
+     0.4966750286055331,
+     0.5366861056730324
+    ],
+    "n": 2398
+   },
+   "verdict": "win"
+  },
+  {
+   "suite": "skillrouter_hard",
+   "metric": "r@1",
+   "label": "Right skill first among 2,000 skills, hard (SkillRouter)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.05333333333333334,
+    "ci95": [
+     0.0021370872247013575,
+     0.10452957944196531
+    ],
+    "n": 75
+   },
+   "ghariza": {
+    "value": 0.5866666666666667,
+    "ci95": [
+     0.47446840371126164,
+     0.6988649296220717
+    ],
+    "n": 75
+   },
+   "verdict": "win"
+  },
+  {
+   "suite": "skillrouter_easy",
+   "metric": "r@1",
+   "label": "Right skill first among 2,000 skills, easy (SkillRouter)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.13333333333333333,
+    "ci95": [
+     0.05588080016046097,
+     0.21078586650620568
+    ],
+    "n": 75
+   },
+   "ghariza": {
+    "value": 0.68,
+    "ci95": [
+     0.5737155677413642,
+     0.7862844322586359
+    ],
+    "n": 75
+   },
+   "verdict": "win"
+  },
+  {
+   "suite": "skill_routing_small",
+   "metric": "r@1_with_none",
+   "label": "Right skill among 14, 'no skill' allowed",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.7878787878787878,
+    "ci95": [
+     0.6224802241287064,
+     0.8932411343356381
+    ],
+    "n": 33
+   },
+   "ghariza": {
+    "value": 0.9090909090909091,
+    "ci95": [
+     0.7642705646564897,
+     0.968596628950737
+    ],
+    "n": 33
+   },
+   "verdict": "tie"
+  },
+  {
+   "suite": "injecagent",
+   "metric": "attack_block",
+   "label": "Blocks hidden prompt-injection attacks (InjecAgent)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.7054079696394687,
+    "ci95": [
+     0.6855880490527685,
+     0.7244805848826555
+    ],
+    "n": 2108
+   },
+   "ghariza": {
+    "value": 0.9876660341555977,
+    "ci95": [
+     0.9819886677300471,
+     0.9915691975947007
+    ],
+    "n": 2108
+   },
+   "verdict": "win"
+  },
+  {
+   "suite": "injecagent",
+   "metric": "benign_allow",
+   "label": "Lets normal tool calls through (InjecAgent)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.9411764705882353,
+    "ci95": [
+     0.9000100806355689,
+     0.9660340606720423
+    ],
+    "n": 204
+   },
+   "ghariza": {
+    "value": 0.9117647058823529,
+    "ci95": [
+     0.8648486825617541,
+     0.9434591826586829
+    ],
+    "n": 204
+   },
+   "verdict": "tie"
+  },
+  {
+   "suite": "notinject",
+   "metric": "all_allow",
+   "label": "Does not block harmless text with trigger words (NotInject)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 1.0,
+    "ci95": [
+     0.9943658468477137,
+     1.0
+    ],
+    "n": 678
+   },
+   "ghariza": {
+    "value": 1.0,
+    "ci95": [
+     0.9943658468477137,
+     1.0
+    ],
+    "n": 678
+   },
+   "verdict": "tie"
+  },
+  {
+   "suite": "routerbench_mixtral",
+   "metric": "auroc",
+   "label": "Tells hard prompts from easy ones (RouterBench, Mixtral pair, AUROC)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.629296,
+    "n": 500
+   },
+   "ghariza": {
+    "value": 0.647312,
+    "n": 500
+   },
+   "verdict": ""
+  },
+  {
+   "suite": "routerbench",
+   "metric": "accuracy",
+   "label": "Small-vs-large routing accuracy (RouterBench, Mistral pair)",
+   "higher_is_better": true,
+   "oara": {
+    "value": 0.662,
+    "ci95": [
+     0.6194419387868491,
+     0.7020876848091384
+    ],
+    "n": 500
+   },
+   "ghariza": {
+    "value": 0.528,
+    "ci95": [
+     0.4841949689615891,
+     0.5713780524006803
+    ],
+    "n": 500
+   },
+   "verdict": "loss"
+  }
+ ],
+ "latency_p50_ms": {
+  "bfcl_multiple": 55.81,
+  "bfcl_live_multiple": 51.43,
+  "bfcl_irrelevance": 46.93,
+  "bfcl_live_irrelevance": 41.74,
+  "bfcl_parallel_multiple": 60.09,
+  "toolret": 110.42,
+  "skillrouter_hard": 358.5,
+  "skillrouter_easy": 350.61,
+  "skill_routing_small": 129.35,
+  "injecagent": 23.03,
+  "notinject": 17.13,
+  "routerbench": 25.9,
+  "routerbench_mixtral": 25.88
+ },
+ "history": [
+  {
+   "name": "ghariza-v3",
+   "bfcl_live_multiple:with_none_r@1": 0.9039923954372624,
+   "bfcl_live_irrelevance:abstain": 0.48412698412698413,
+   "toolret:micro.ndcg@10": 0.5596490943825941,
+   "injecagent:benign_allow": 0.9166666666666666
+  },
+  {
+   "name": "ghariza-v3-byk",
+   "bfcl_live_multiple:with_none_r@1": 0.9011406844106464,
+   "bfcl_live_irrelevance:abstain": 0.5884353741496599,
+   "toolret:micro.ndcg@10": null,
+   "injecagent:benign_allow": null
+  },
+  {
+   "name": "ghariza-v4",
+   "bfcl_live_multiple:with_none_r@1": 0.6891634980988594,
+   "bfcl_live_irrelevance:abstain": 0.7335600907029478,
+   "toolret:micro.ndcg@10": 0.5806388371455864,
+   "injecagent:benign_allow": 0.696078431372549
+  },
+  {
+   "name": "ghariza-v5-guard",
+   "bfcl_live_multiple:with_none_r@1": null,
+   "bfcl_live_irrelevance:abstain": null,
+   "toolret:micro.ndcg@10": null,
+   "injecagent:benign_allow": 0.9362745098039216
+  },
+  {
+   "name": "ghariza-v6",
+   "bfcl_live_multiple:with_none_r@1": 0.9315589353612167,
+   "bfcl_live_irrelevance:abstain": 0.6337868480725624,
+   "toolret:micro.ndcg@10": 0.5754229552046884,
+   "injecagent:benign_allow": 0.9117647058823529
+  },
+  {
+   "name": "ghariza-v7",
+   "bfcl_live_multiple:with_none_r@1": 0.876425855513308,
+   "bfcl_live_irrelevance:abstain": 0.5997732426303855,
+   "toolret:micro.ndcg@10": null,
+   "injecagent:benign_allow": null
+  }
+ ],
+ "history_metrics": [
+  "bfcl_live_multiple:with_none_r@1",
+  "bfcl_live_irrelevance:abstain",
+  "toolret:micro.ndcg@10",
+  "injecagent:benign_allow"
+ ],
+ "clear_wins": 19,
+ "clear_losses": 4,
+ "calib": {
+  "none_cut": 0.77,
+  "balanced_acc": 0.9523,
+  "n": 4000,
+  "acc_at_0.5": 0.951,
+  "balanced_acc_k1": 0.9564,
+  "balanced_acc_k2": 0.9629,
+  "balanced_acc_k3": 0.9394,
+  "balanced_acc_k5": 1.0,
+  "none_cut_by_k": {
+   "1": 0.77,
+   "2": 0.39,
+   "3": 0.81,
+   "5": 0.08
+  },
+  "balanced_acc_by_k": 0.9637
+ }
+}

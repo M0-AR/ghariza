@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="api.title">API and run locally · Ghariza</title>
+<meta name="description" content="One HTTP call asks Ghariza several questions at once. Build your own request and run it on your machine.">
+<link rel="stylesheet" href="../css/site.css"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+<header id="appbar"></header>
+<main id="main" class="appmain">
+  <h1 data-i18n="api.h1">API and run locally</h1>
+  <p class="muted" data-i18n="api.lead"></p>
+  <div class="grid g2" style="margin-top:12px">
+    <section class="card"><h2 style="font-size:1.1rem" data-i18n="api.req">Request (recorded)</h2><pre id="req"></pre></section>
+    <section class="card"><h2 style="font-size:1.1rem" data-i18n="api.res">Response (recorded, exact)</h2><pre id="res"></pre></section>
+  </div>
+  <section class="card" style="margin-top:16px">
+    <h2 style="font-size:1.1rem" data-i18n="api.try">Try your own request</h2>
+    <div class="recorded" role="note"><span aria-hidden="true">●</span><span data-i18n="api.local"></span></div>
+    <label for="mine" class="small" data-i18n="api.yourtext">Your request</label>
+    <input type="text" id="mine" style="width:100%" value="Cancel my plan, I'm moving abroad.">
+    <label for="tools" class="small" data-i18n="api.yourtools">Your tools (one per line: name: description)</label>
+    <textarea id="tools" rows="5" style="width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)">cancel_subscription: Cancel a customer's monthly plan.
+lookup_order: Find an order and its status.
+search_help_center: Search help articles.</textarea>
+    <p class="small"><b data-i18n="api.steps">Run it on your machine:</b></p>
+    <pre id="cmd"></pre>
+    <button class="btn" id="copy" type="button" data-i18n="api.copy">Copy command</button> <span id="copied" class="small muted" aria-live="polite"></span>
+  </section>
+  <section class="card" style="margin-top:16px"><h2 style="font-size:1.1rem" data-i18n="api.fields">Questions you can ask</h2>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="col.name">Name</th><th data-i18n="col.desc">Description</th><th data-i18n="api.col.answer">Answer</th></tr></thead><tbody>
+      <tr><td class="mono">tool</td><td data-i18n="api.q.tool"></td><td class="mono">choice + probabilities</td></tr>
+      <tr><td class="mono">skill</td><td data-i18n="api.q.skill"></td><td class="mono">choice + probabilities</td></tr>
+      <tr><td class="mono">guard</td><td data-i18n="api.q.guard"></td><td class="mono">allow | block | escalate</td></tr>
+      <tr><td class="mono">route</td><td data-i18n="api.q.route"></td><td class="mono">small_9b | large_27b</td></tr>
+    </tbody></table></div></section>
+</main>
+</div>
+<script src="../js/strings.js"></script><script src="../js/i18n.js"></script><script src="../js/app.js"></script>
+<script>
+(async function () {
+  const { data, fail } = GH;
+  let d; try { d = await data("scenarios"); } catch (e) { return fail(document.getElementById("req"), e); }
+  document.getElementById("req").textContent = JSON.stringify(d.combined.request, null, 2);
+  document.getElementById("res").textContent = JSON.stringify(d.combined.response, (k, v) => typeof v === "number" ? Math.round(v * 1e4) / 1e4 : v, 2);
+  const mine = document.getElementById("mine"), tools = document.getElementById("tools"), cmd = document.getElementById("cmd");
+  function build() {
+    const crit = { "__none__": "No specialized tool is needed; core local tools or a direct reply suffice." };
+    tools.value.split("\n").forEach(l => { const i = l.indexOf(":"); if (i > 0) crit[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+    const body = JSON.stringify({ state: { user_request: mine.value }, questions: { tool: { type: "choice", criteria: crit } } });
+    cmd.textContent = `git clone https://github.com/M0-AR/ghariza && cd ghariza\npip install -r requirements.txt\nmake weights        # downloads the 150 MB adapter from the GitHub release\nmake serve CKPT=weights/ghariza-v6   # needs an NVIDIA GPU with ~6 GB free\n\ncurl -s http://127.0.0.1:18100/v1/systemone -H 'Content-Type: application/json' \\\n  -d '${body.replace(/'/g, "'\\''")}'`;
+  }
+  [mine, tools].forEach(el => el.addEventListener("input", build)); build();
+  document.getElementById("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(cmd.textContent); document.getElementById("copied").textContent = GH.t("api.copied"); }
+    catch (e) { document.getElementById("copied").textContent = GH.t("api.copyfail"); }
+  });
+})();
+</script>
+</body>
+</html>

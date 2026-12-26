@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="route.title">Model router · Ghariza</title>
+<meta name="description" content="Replay: Ghariza v6 decides whether a small fast model or a large model should answer.">
+<link rel="stylesheet" href="../css/site.css"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+<header id="appbar"></header>
+<main id="main" class="appmain">
+  <div class="row"><h1 data-i18n="route.h1">Model router</h1><span class="spacer"></span>
+    <label class="small"><span data-i18n="tools.set">Show</span>
+      <select id="set"><option value="ours" data-i18n="route.set.ours">Everyday examples</option><option value="bench" data-i18n="route.set.bench">RouterBench prompts</option></select></label></div>
+  <div id="note"></div>
+  <div class="recorded" role="note" style="background:var(--bad-soft)"><span aria-hidden="true">!</span><span data-i18n="route.weak"></span></div>
+  <details class="help"><summary data-i18n="help.title">How to read this screen</summary><p data-i18n="route.help"></p></details>
+  <p id="tally" class="muted small"></p>
+  <div class="split"><div class="list" id="list"></div><section id="detail" aria-live="polite"></section></div>
+</main>
+</div>
+<script src="../js/strings.js"></script><script src="../js/i18n.js"></script><script src="../js/app.js"></script>
+<script>
+(async function () {
+  const { data, esc, pct, browser, navButtons, recordedNote, t, fail } = GH;
+  document.getElementById("note").innerHTML = recordedNote("route.src");
+  let r, sc; try { [r, sc] = await Promise.all([data("route"), data("scenarios")]); } catch (e) { return fail(document.getElementById("detail"), e); }
+  const items = sc.route.map((x, i) => ({ id: "ours-" + (i + 1), set: "ours", prompt: x.request, gold: x.expect, ...x }))
+    .concat(r.map(x => ({ ...x, set: "bench" })));
+  const setEl = document.getElementById("set");
+  const q = new URLSearchParams(location.search); if (q.get("set")) setEl.value = q.get("set");
+  const lab = k => t("route." + k);
+  function tally() { const xs = items.filter(x => x.set === setEl.value); document.getElementById("tally").textContent = t("tally", { ok: xs.filter(x => x.ok).length, n: xs.length }); }
+  const b = browser({
+    listEl: document.getElementById("list"), detailEl: document.getElementById("detail"), items,
+    filter: x => x.set === setEl.value, label: x => x.prompt,
+    render: (x, i, n) => `<div class="card">
+      <div class="row small muted">${x.task ? `<span class="chip brand">${esc(x.task)}</span>` : ""}<span class="mono">${esc(x.id)}</span><span class="spacer"></span><span>${x.ms.toFixed(0)} ms</span></div>
+      <pre class="en-data" style="white-space:pre-wrap;max-height:300px">${esc(x.prompt)}</pre>
+      <div class="verdict"><span class="chip ${x.ok ? "ok" : "bad"}">${x.ok ? t("ok") : t("miss")}</span><span>${t("ghariza.decided")}: <b>${lab(x.choice)}</b></span>
+        <span class="muted">${t(x.set === "bench" ? "route.truth.bench" : "route.truth.ours")}: ${lab(x.gold)}</span>${x.oara_choice ? `<span class="chip">${t("oara.picked")}: ${lab(x.oara_choice)}</span>` : ""}</div>
+      <div class="bars"><div class="bar ${x.choice === "small_9b" ? "choice" : ""}"><span class="name">${lab("small_9b")}</span><span class="track"><span class="fill" style="width:${(100 * (1 - x.p_large)).toFixed(1)}%"></span></span><span class="v">${pct(1 - x.p_large)}</span></div>
+        <div class="bar ${x.choice === "large_27b" ? "choice" : ""}"><span class="name">${lab("large_27b")}</span><span class="track"><span class="fill" style="width:${(100 * x.p_large).toFixed(1)}%"></span></span><span class="v">${pct(x.p_large)}</span></div></div>
+      ${navButtons(i, n)}</div>`,
+  });
+  setEl.addEventListener("change", () => { const u = new URL(location); u.searchParams.set("set", setEl.value); history.replaceState(null, "", u.pathname + u.search); tally(); b.redraw(); });
+  tally(); GH.i18n.onChange(tally);
+})();
+</script>
+</body>
+</html>

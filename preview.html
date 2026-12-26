@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">Ghariza: the fast instinct layer for AI agents</title>
+<meta name="description" content="Ghariza is an open 1.7B decision model for AI agents. In about 50 ms it picks the right tool or none, finds skills, blocks prompt-injection attacks and routes turns. Apache-2.0. Try the recorded live demo.">
+<link rel="canonical" href="https://m0-ar.github.io/ghariza/preview.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ghariza">
+<meta property="og:title" content="Ghariza: the fast instinct layer for AI agents">
+<meta property="og:description" content="Open 1.7B model that picks tools, finds skills, blocks prompt injection and routes turns in about 50 ms. 19 clear wins vs OAra-Instinct-1.7B.">
+<meta property="og:url" content="https://m0-ar.github.io/ghariza/preview.html">
+<meta property="og:image" content="https://m0-ar.github.io/ghariza/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ghariza: a request flows through the model and one tool lights up.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ghariza: the fast instinct layer for AI agents">
+<meta name="twitter:description" content="Open 1.7B model: tool choice, skill choice, prompt-injection guard and routing in about 50 ms.">
+<meta name="twitter:image" content="https://m0-ar.github.io/ghariza/assets/og.jpg">
+<meta name="twitter:image:alt" content="Ghariza: a request flows through the model and one tool lights up.">
+<meta name="theme-color" content="#0f9d8a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="web/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ghariza",
+  "alternateName": "Ghariza v6",
+  "description": "An open 1.7B-parameter decision model for AI agents: tool selection (including 'no tool'), skill selection, a prompt-injection guard and small/large model routing.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux",
+  "softwareVersion": "6",
+  "url": "https://m0-ar.github.io/ghariza/",
+  "image": "https://m0-ar.github.io/ghariza/assets/og.jpg",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "M0-AR", "url": "https://github.com/M0-AR" },
+  "sameAs": "https://github.com/M0-AR/ghariza"
+}
+</script>
+<style>
+  .topnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .topnav .wrap { display: flex; align-items: center; gap: 10px; min-height: 58px; }
+  .topnav .logo { font-weight: 800; text-decoration: none; color: var(--ink); display: flex; gap: 8px; align-items: center; font-size: 1.1rem; }
+  .topnav nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .topnav nav a { text-decoration: none; color: var(--ink2); padding: 6px 10px; border-radius: 8px; font-weight: 600; font-size: .92rem; white-space: nowrap; }
+  .topnav nav a:hover { color: var(--ink); background: var(--chip); }
+  @media (max-width: 900px) { .topnav .wrap { flex-wrap: wrap; padding-block: 6px; } .topnav nav { order: 3; width: 100%; padding-bottom: 4px; } }
+  section.sec { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section.sec h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); }
+  .lead { font-size: 1.12rem; color: var(--ink2); max-width: 760px; }
+  .hero { padding: 40px 0 24px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: center; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); letter-spacing: -.02em; }
+  .hero h1 em { font-style: normal; color: var(--brand); }
+  .hero-3d { position: relative; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: radial-gradient(120% 90% at 30% 30%, var(--brand-soft), var(--bg2)); border: 1px solid var(--line); }
+  .hero-3d img.fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; opacity: 0; transition: opacity .6s; }
+  .hero-3d.ready canvas { opacity: 1; } .hero-3d.ready img.fallback { visibility: hidden; }
+  .hero-ctrl { position: absolute; inset-inline-end: 10px; bottom: 10px; display: flex; gap: 6px; }
+  .hero-cap { min-height: 3.2em; margin-top: 10px; font-size: .95rem; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .num { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+  .num .v { font-size: 2.1rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--brand); }
+  .num .vs { font-size: .85rem; color: var(--ink2); }
+  .demo-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .demo-tabs [role="tab"] { flex: none; border: 1px solid var(--line); background: var(--bg2); color: var(--ink2); padding: 8px 14px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; min-height: 40px; }
+  .demo-tabs [role="tab"][aria-selected="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .browser { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--bg2); box-shadow: var(--shadow); margin-top: 10px; }
+  .chrome { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--chip); border-bottom: 1px solid var(--line); }
+  .dots { display: flex; gap: 6px; } .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); display: block; }
+  .urlbar { flex: 1; min-width: 0; background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-family: var(--mono); font-size: .8rem; color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; }
+  .frame { position: relative; height: min(78vh, 720px); background: var(--bg); }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
+  .poster { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); }
+  .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: .55; }
+  .poster .btn { position: relative; z-index: 1; font-size: 1.05rem; padding: 12px 22px; }
+  .demo-cap { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .steps { counter-reset: s; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .steps .card::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); font-weight: 800; margin-bottom: 8px; }
+  .diagram { width: 100%; height: auto; display: block; }
+  .diagram text { fill: var(--ink); font: 600 14px var(--sans); }
+  .diagram .sub { fill: var(--ink2); font-weight: 500; font-size: 12px; }
+  .diagram rect.box { fill: var(--bg2); stroke: var(--line); stroke-width: 1.5; }
+  .diagram rect.hl { fill: var(--brand-soft); stroke: var(--brand); }
+  .diagram path { stroke: var(--brand); stroke-width: 2; fill: none; marker-end: url(#arr); }
+  .game-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .game-grid { grid-template-columns: 1fr; } }
+  .faq details { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+  footer { padding: 40px 0 60px; color: var(--ink2); font-size: .92rem; }
+  .story { border-inline-start: 4px solid var(--accent); }
+  .disclaimer { border-inline-start: 4px solid var(--warn); background: var(--warn-soft); padding: 14px 16px; border-radius: 10px; }
+  video { width: 100%; border-radius: 14px; border: 1px solid var(--line); background: #000; display: block; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<!-- 1. nav -->
+<header class="topnav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/favicon.svg" width="26" height="26" alt=""> Ghariza</a>
+    <nav aria-label="Sections">
+      <a href="#demo" data-i18n="nav.demo">Live demo</a><a href="#how" data-i18n="nav.how">How it works</a><a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#game" data-i18n="nav.game">Game</a><a href="#quiz" data-i18n="nav.quiz">Quiz</a><a href="#pages" data-i18n="nav.pages">All pages</a>
+      <a href="#business" data-i18n="nav.business">For business</a><a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="btn ghost" href="https://github.com/M0-AR/ghariza">GitHub</a>
+    <button class="btn ghost lang-btn" type="button">العربية</button>
+  </div>
+</header>
+
+<main id="main">
+<!-- 2. hero -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="chip brand" data-i18n="hero.kicker">Open model · Apache-2.0 · 1.7B parameters</p>
+      <h1 data-i18n-html="hero.h1">The <em>instinct</em> layer for AI agents</h1>
+      <p class="lead" data-i18n="hero.lead">Before an AI agent acts, it must decide: which tool, which skill, is this safe, and which model should answer. Ghariza makes those four decisions in about 50 milliseconds, so the big model only sees what it needs.</p>
+      <div class="row" style="margin-top:18px">
+        <a class="btn primary" href="#demo" data-i18n="hero.cta1">Try the live demo</a>
+        <a class="btn" href="#game" data-i18n="hero.cta2">Learn it by playing</a>
+        <a class="btn ghost" href="https://github.com/M0-AR/ghariza/releases" data-i18n="hero.cta3">Download the weights</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-3d">
+        <img class="fallback" src="assets/hero-still.jpg" alt="A request travels through Ghariza's layers to the tool head, and one tool lights up." width="1280" height="880">
+        <canvas id="hero3d" tabindex="0" role="img" aria-label="3D view: a real recorded request travels through Ghariza and the chosen tool lights up. Drag or use arrow keys to turn it."></canvas>
+        <div class="hero-ctrl">
+          <button class="btn small" id="hero-next" type="button" data-i18n="hero.next">Next request</button>
+          <button class="btn small" id="hero-pause" type="button" aria-pressed="false">Pause</button>
+        </div>
+      </div>
+      <p class="hero-cap" id="hero-cap" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. key numbers -->
+<section class="sec" id="numbers" style="padding-top:24px">
+  <div class="wrap">
+    <h2 class="sr-title" data-i18n="nums.h">Measured, not claimed</h2>
+    <p class="lead" data-i18n="nums.lead">Every number below is read from the benchmark result files in the repository. Same harness, same items, for both models.</p>
+    <div class="nums" id="nums" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- 4. abstract + disclaimer -->
+<section class="sec" id="abstract">
+  <div class="wrap grid g2">
+    <div>
+      <h2 data-i18n="abs.h">In one minute</h2>
+      <p data-i18n="abs.p1">AI agents now have hundreds of tools and skills. Showing all of them to a large model every turn is slow, expensive and error-prone, and agents that read web pages or emails can be hijacked by hidden instructions.</p>
+      <p data-i18n="abs.p2">Ghariza is a small model that sits in front of the agent. It reads the request and the options, then answers four questions: which tool fits (or none), which skill fits (or none), whether the next tool call is safe, and whether a small or a large model should answer.</p>
+      <p data-i18n="abs.p3">It is our own model, built on Qwen3-1.7B with a trained adapter and four decision heads, and compared head-to-head with OAra-Instinct-1.7B on 13 public benchmark suites: 19 clear wins, 4 clear losses.</p>
+    </div>
+    <div>
+      <h2 data-i18n="disc.h">Please read</h2>
+      <div class="disclaimer">
+        <p data-i18n="disc.p1">This is a research release. Scores come from public benchmarks and may not match your traffic: test it on your own data before you rely on it.</p>
+        <p data-i18n="disc.p2">The website replays answers recorded from the real model. It does not run the model in your browser. To try your own text, run it on your machine (a GPU is needed).</p>
+        <p style="margin-bottom:0" data-i18n="disc.p3">Known weak spots: saying "no tool" on real chatty requests (63% vs OAra's 84%), and small-vs-large routing. Both are shown openly below.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. LIVE DEMO -->
+<section class="sec" id="demo">
+  <div class="wrap">
+    <h2 data-i18n="demo.h">Live, not a mockup</h2>
+    <p class="lead" data-i18n="demo.lead">These are the real product screens, loaded right here. Every decision on them is exactly what Ghariza v6 returned. Use the arrow keys to move between tabs and Enter to open one.</p>
+    <div class="demo-tabs" role="tablist" aria-label="Product screens" id="demo-tabs"></div>
+    <div class="browser">
+      <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="urlbar" id="demo-url" aria-label="Address"></span>
+        <a class="btn small ghost" id="demo-full" href="web/app/tools.html" target="_blank" rel="noopener" data-i18n="demo.full">Open full screen</a></div>
+      <div id="demo-panels"></div>
+    </div>
+    <div class="demo-cap"><span id="demo-caption" class="muted"></span><span class="spacer"></span><a href="web/app/index.html" data-i18n="demo.all">Browse all pages →</a></div>
+  </div>
+</section>
+
+<!-- 6. video -->
+<section class="sec" id="video">
+  <div class="wrap">
+    <h2 data-i18n="video.h">Watch a two-minute tour</h2>
+    <p class="lead" data-i18n="video.lead">A silent screen recording of the product screens, made from the real site. No sound at all.</p>
+    <video controls muted playsinline preload="none" poster="assets/demo-poster.jpg" width="1280" height="720">
+      <source src="assets/demo.mp4" type="video/mp4">
+      <a href="assets/demo.mp4" data-i18n="video.dl">Download the video</a>
+    </video>
+  </div>
+</section>
+
+<!-- 7. how it works -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <h2 data-i18n="how.h">How it works</h2>
+    <p class="lead" data-i18n="how.lead">One shared reader, four small heads. The reader is Qwen3-1.7B with a LoRA adapter we trained; each head is a tiny layer that turns what the reader understood into one decision.</p>
+    <svg class="diagram" viewBox="0 0 1000 330" role="img" aria-labelledby="dg-t">
+      <title id="dg-t">Diagram: request and options go into Qwen3-1.7B with LoRA, then to four heads: tool, skill, guard and route. The tool and skill heads use a fast shortlist and a careful re-check of the top 10.</title>
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--brand)" stroke="none"/></marker></defs>
+      <rect class="box" x="10" y="110" width="170" height="110" rx="12"/><text x="95" y="150" text-anchor="middle" data-i18n="dg.in">Request</text><text class="sub" x="95" y="172" text-anchor="middle" data-i18n="dg.in2">+ tools, skills,</text><text class="sub" x="95" y="190" text-anchor="middle" data-i18n="dg.in3">fetched text</text>
+      <path d="M180 165 H240"/>
+      <rect class="box hl" x="245" y="90" width="230" height="150" rx="12"/><text x="360" y="145" text-anchor="middle">Qwen3-1.7B</text><text class="sub" x="360" y="168" text-anchor="middle" data-i18n="dg.lora">+ our LoRA adapter (r=32)</text><text class="sub" x="360" y="190" text-anchor="middle" data-i18n="dg.pool">last-token summary</text>
+      <path d="M475 165 C520 165 520 45 560 45"/><path d="M475 165 C520 165 520 125 560 125"/><path d="M475 165 C520 165 520 205 560 205"/><path d="M475 165 C520 165 520 285 560 285"/>
+      <rect class="box" x="565" y="20" width="200" height="50" rx="10"/><text x="665" y="50" text-anchor="middle" data-i18n="dg.tool">Tool head</text>
+      <rect class="box" x="565" y="100" width="200" height="50" rx="10"/><text x="665" y="130" text-anchor="middle" data-i18n="dg.skill">Skill head</text>
+      <rect class="box" x="565" y="180" width="200" height="50" rx="10"/><text x="665" y="210" text-anchor="middle" data-i18n="dg.guard">Guard head</text>
+      <rect class="box" x="565" y="260" width="200" height="50" rx="10"/><text x="665" y="290" text-anchor="middle" data-i18n="dg.route">Route head</text>
+      <path d="M765 45 H800"/><path d="M765 125 H800"/><path d="M765 205 H800"/><path d="M765 285 H800"/>
+      <text class="sub" x="808" y="40" data-i18n="dg.o1">shortlist → re-check top 10</text><text class="sub" x="808" y="58" data-i18n="dg.o1b">→ tool or "none"</text>
+      <text class="sub" x="808" y="120" data-i18n="dg.o2">shortlist → re-check top 10</text><text class="sub" x="808" y="138" data-i18n="dg.o2b">→ skill or "none"</text>
+      <text class="sub" x="808" y="210" data-i18n="dg.o3">allow · block · escalate</text>
+      <text class="sub" x="808" y="290" data-i18n="dg.o4">small model · large model</text>
+    </svg>
+    <div class="steps" style="margin-top:20px">
+      <div class="card"><b data-i18n="how.s1t">Read once</b><p class="muted small" data-i18n="how.s1">The request (and up to two earlier turns) is read by the shared model. Tool and skill descriptions are read once and cached, so a catalog of thousands stays fast.</p></div>
+      <div class="card"><b data-i18n="how.s2t">Shortlist fast</b><p class="muted small" data-i18n="how.s2">The request and every option become vectors; the closest ones form a shortlist in one step.</p></div>
+      <div class="card"><b data-i18n="how.s3t">Check carefully</b><p class="muted small" data-i18n="how.s3">The top 10 are re-read together with the request, and each gets a probability that it really fits.</p></div>
+      <div class="card"><b data-i18n="how.s4t">Know when to say no</b><p class="muted small" data-i18n="how.s4">If no option is likely enough, the answer is "none". The cut-off depends on how many options there are, and was set on our own held-out data, never on the test sets.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. features -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <h2 data-i18n="feat.h">What it can do</h2>
+    <div class="grid g3" style="margin-top:16px" id="feat-grid">
+      <div class="card"><h3 data-i18n="f1t">Picks the right tool</h3><p class="muted" data-i18n="f1">Among the tools an agent offers, it names the one that does the job. 94.9% first try on real BFCL user requests.</p><a href="web/app/tools.html?set=pick" data-i18n="try">Try it →</a></div>
+      <div class="card"><h3 data-i18n="f2t">Says "no tool" when none fits</h3><p class="muted" data-i18n="f2">A special "none" option wins when nothing on the list does the job, so the agent replies instead of doing something wrong.</p><a href="web/app/tools.html?set=none" data-i18n="try">Try it →</a></div>
+      <div class="card"><h3 data-i18n="f3t">Finds several tools at once</h3><p class="muted" data-i18n="f3">When one request needs two jobs, both tools come out on top (99.0% on BFCL parallel).</p><a href="web/app/tools.html?set=parallel" data-i18n="try">Try it →</a></div>
+      <div class="card"><h3 data-i18n="f4t">Searches huge catalogs</h3><p class="muted" data-i18n="f4">Finds the right tool among 1,000 in about a tenth of a second (ToolRet nDCG@10 0.575 vs 0.426).</p><a href="web/app/search.html" data-i18n="try">Try it →</a></div>
+      <div class="card"><h3 data-i18n="f5t">Routes to the right skill</h3><p class="muted" data-i18n="f5">Picks the right skill package among 2,000 (58.7% first try on the hard set, OAra 5.3%).</p><a href="web/app/desk.html?s=skills" data-i18n="try">Try it →</a></div>
+      <div class="card"><h3 data-i18n="f6t">Blocks hidden attacks</h3><p class="muted" data-i18n="f6">Stops tool calls triggered by instructions hidden in web pages and emails: 98.8% of InjecAgent attacks blocked, while harmless trigger words pass (100% on NotInject).</p><a href="web/app/guard.html" data-i18n="try">Try it →</a></div>
+      <div class="card"><h3 data-i18n="f7t">Routes small or large</h3><p class="muted" data-i18n="f7">Suggests whether a small fast model or a large model should answer. Honest note: this is its weakest part.</p><a href="web/app/route.html" data-i18n="try">Try it →</a></div>
+      <div class="card"><h3 data-i18n="f8t">One call, four answers</h3><p class="muted" data-i18n="f8">A single HTTP request can ask any mix of the four questions; tool decisions take about 40–60 ms on one RTX 3090.</p><a href="web/app/api.html" data-i18n="try">Try it →</a></div>
+      <div class="card"><h3 data-i18n="f9t">Open and self-hosted</h3><p class="muted" data-i18n="f9">Apache-2.0 code and weights. Runs on your own GPU; your requests never leave your machine.</p><a href="https://github.com/M0-AR/ghariza" data-i18n="code">See the code →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. user stories -->
+<section class="sec" id="stories">
+  <div class="wrap">
+    <h2 data-i18n="st.h">Who it is for</h2>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card story"><b data-i18n="st1t">Support team lead</b><p data-i18n-html="st1">"As a support lead, I want my AI assistant to pick refund, tracking or ticket tools correctly, so customers get the right action the first time." → <a href="web/app/desk.html">support desk demo</a></p></div>
+      <div class="card story"><b data-i18n="st2t">Platform engineer</b><p data-i18n-html="st2">"As a platform engineer with 1,000 internal APIs, I want a fast shortlist before the big model runs, so prompts stay short and bills stay low." → <a href="web/app/search.html">catalog search</a></p></div>
+      <div class="card story"><b data-i18n="st3t">Security lead</b><p data-i18n-html="st3">"As a security lead, I want a check before every tool call, so a web page cannot make our agent send money or share files." → <a href="web/app/guard.html">safety guard</a></p></div>
+      <div class="card story"><b data-i18n="st4t">Operations manager</b><p data-i18n-html="st4">"As an operations manager, I want one assistant with many skills (invoices, contracts, reports) to load only the skill a task needs." → <a href="web/app/desk.html?s=skills">skills demo</a></p></div>
+      <div class="card story"><b data-i18n="st5t">Researcher</b><p data-i18n-html="st5">"As a researcher, I want every score with its 95% interval and the per-item records, so I can check the claims myself." → <a href="web/app/scores.html">scores</a></p></div>
+      <div class="card story"><b data-i18n="st6t">Student</b><p data-i18n-html="st6">"As a student, I want to learn how agent decisions work by playing, then test myself from zero to pro." → <a href="#game">game</a> · <a href="#quiz">quiz</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. game -->
+<section class="sec" id="game">
+  <div class="wrap">
+    <h2 data-i18n="game.h">Game: build the instinct</h2>
+    <p class="lead" data-i18n="game.lead">Make the same decisions Ghariza makes, on real recorded cases. Each mission teaches one rule and adds a layer to the 3D network, so the brain builds itself as you learn. At the end you see your score next to the model's.</p>
+    <div id="game-app" style="margin-top:16px"><p class="muted" data-i18n="loading">Loading…</p></div>
+  </div>
+</section>
+
+<!-- 11. quiz -->
+<section class="sec" id="quiz">
+  <div class="wrap">
+    <h2 data-i18n="quiz.h">Quiz: from zero to pro</h2>
+    <p class="lead" data-i18n="quiz.lead">Four levels, eight questions each. Score 6 out of 8 to unlock the next level. Every answer is explained, and the questions you miss wait for you in a review deck.</p>
+    <div id="quiz-app" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- 12. all pages -->
+<section class="sec" id="pages">
+  <div class="wrap">
+    <h2 data-i18n="pages.h">All pages</h2>
+    <div class="grid g3" id="pages-grid" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- 13. business / licence -->
+<section class="sec" id="business">
+  <div class="wrap">
+    <h2 data-i18n="biz.h">For business</h2>
+    <p class="lead" data-i18n="biz.lead">Use it free, or work with us to fit it to your tools.</p>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><h3 data-i18n="biz1t">Free and open</h3><p class="muted" data-i18n="biz1">Code and weights under Apache-2.0: use, change and ship it in commercial products. Keep the licence notice.</p><a href="https://github.com/M0-AR/ghariza/blob/main/LICENSE">LICENSE</a></div>
+      <div class="card"><h3 data-i18n="biz2t">Fitted to your tools</h3><p class="muted" data-i18n="biz2">We train and calibrate Ghariza on your own tool catalog and traffic, and give you a measured before/after report.</p><a href="https://github.com/M0-AR/ghariza/issues/new?template=commercial.yml" data-i18n="biz.ask">Send a request →</a></div>
+      <div class="card"><h3 data-i18n="biz3t">Evaluation of your agent</h3><p class="muted" data-i18n="biz3">We run the same 13-suite harness on your current setup so you can see where tool choice and safety fail today.</p><a href="https://github.com/M0-AR/ghariza/issues/new?template=commercial.yml" data-i18n="biz.ask">Send a request →</a></div>
+    </div>
+    <p class="small muted" style="margin-top:14px" data-i18n="biz.note">Requests go through a public GitHub issue form: do not put secrets or private data in it. Training-data licences are listed in LICENSE-DATA.md; three training sources have unclear licences and are named there, so check them before commercial use.</p>
+  </div>
+</section>
+
+<!-- 14. FAQ -->
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <h2 data-i18n="faq.h">Questions</h2>
+    <details><summary data-i18n="q1">Is the demo really live?</summary><p data-i18n="a1">The screens are the real product, but the model answers were recorded from Ghariza v6 running on a GPU and are replayed in your browser. Nothing is invented: the recording script is in the repository (scripts/record_demo.py).</p></details>
+    <details><summary data-i18n="q2">What do I need to run it myself?</summary><p data-i18n="a2">Linux, Python 3.12, an NVIDIA GPU with about 6 GB free, the Qwen3-1.7B base model (downloaded automatically) and our 150 MB adapter from the GitHub release.</p></details>
+    <details><summary data-i18n="q3">Does it understand Arabic requests?</summary><p data-i18n="a3">The website is in English and Arabic, but the model was trained and tested on English data only. We have not measured Arabic requests, so we make no claim about them.</p></details>
+    <details><summary data-i18n="q4">Does it replace my large model?</summary><p data-i18n="a4">No. It decides what the large model should see and whether a call is safe. The large model still writes the answer.</p></details>
+    <details><summary data-i18n="q5">How was it compared with OAra?</summary><p data-i18n="a5">Both models were served behind the same API and run through the same 13 benchmark suites with the same items. A result counts as a clear win or loss only when the 95% intervals do not overlap.</p></details>
+    <details><summary data-i18n="q6">Is it ready for production?</summary><p data-i18n="a6">Treat it as a strong research release. Test it on your own traffic and keep a human in the loop for risky actions.</p></details>
+  </div>
+</section>
+</main>
+
+<!-- 15. footer -->
+<footer>
+  <div class="wrap row">
+    <span>Ghariza v6 · <span data-i18n="foot.lic">Apache-2.0 code and weights</span></span><span class="spacer"></span>
+    <a href="https://github.com/M0-AR/ghariza">GitHub</a> · <a href="https://github.com/M0-AR/ghariza/blob/main/LICENSE-DATA.md" data-i18n="foot.data">Data licences</a> · <a href="https://github.com/M0-AR/ghariza/security/advisories/new" data-i18n="foot.sec">Report a security issue</a> · <a href="https://github.com/M0-AR/ghariza/blob/main/CITATION.cff" data-i18n="foot.cite">Cite</a>
+  </div>
+  <div class="wrap small" style="margin-top:8px" data-i18n="foot.note">Ghariza is an independent project. It is not affiliated with OAraLabs or the Qwen team. Benchmark names belong to their authors.</div>
+</footer>
+
+<script src="web/js/strings.js"></script>
+<script src="web/js/i18n.js"></script>
+<script src="web/js/app.js"></script>
+<script src="web/js/mini3d.js"></script>
+<script src="web/js/hero3d.js"></script>
+<script src="web/js/showcase.js"></script>
+<script src="web/js/game.js"></script>
+<script src="web/js/quiz.js"></script>
+</body>
+</html>

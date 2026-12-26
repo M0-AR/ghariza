@@ -1,0 +1,29 @@
+# Large or local-only folders (training data, checkpoints, packaged weights)
+/data/
+/runs/
+/dist/
+/weights/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+# Logs (they can contain local paths)
+*.log
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+# Secrets, never commit
+.env
+.env.*
+*.pem
+*.key
+# early pilot / quick-check results (the published history starts at v3)
+results/ghariza-pilot/
+results/ghariza-step200-quick/
+results/ghariza-v2-s300/
+results/ghariza-v3-s300/
+results/oara-1.7b-quick/

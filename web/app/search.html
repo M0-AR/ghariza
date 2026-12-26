@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="search.title">Catalog search · Ghariza</title>
+<meta name="description" content="Replay: Ghariza v6 finds the right tool among 1,000 real tool descriptions.">
+<link rel="stylesheet" href="../css/site.css"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+<header id="appbar"></header>
+<main id="main" class="appmain">
+  <h1 data-i18n="search.h1">Search a catalog of 1,000 tools</h1>
+  <div id="note"></div>
+  <details class="help"><summary data-i18n="help.title">How to read this screen</summary><p data-i18n="search.help"></p></details>
+  <div class="grid g4" id="stats" style="margin-bottom:16px"></div>
+  <div class="row" style="margin-bottom:10px"><input type="search" id="q" data-i18n-attr="placeholder:search.filter;aria-label:search.filter" style="flex:1;min-width:200px"></div>
+  <div class="split"><div class="list" id="list"></div><section id="detail" aria-live="polite"></section></div>
+  <p class="foot-note" data-i18n="search.foot"></p>
+</main>
+</div>
+<script src="../js/strings.js"></script><script src="../js/i18n.js"></script><script src="../js/app.js"></script>
+<script>
+(async function () {
+  const { data, esc, pct, browser, navButtons, recordedNote, t, fail } = GH;
+  document.getElementById("note").innerHTML = recordedNote("search.src");
+  let d; try { d = await data("search"); } catch (e) { return fail(document.getElementById("detail"), e); }
+  const qs = d.queries.map(x => ({ ...x, ok: x.rank === 1 }));
+  function stats() {
+    const n = qs.length, r1 = qs.filter(x => x.rank === 1).length, r5 = qs.filter(x => x.rank <= 5).length, r10 = qs.filter(x => x.rank <= 10).length;
+    const ms = qs.map(x => x.ms).sort((a, b) => a - b)[Math.floor(n / 2)];
+    document.getElementById("stats").innerHTML = [["search.cat", d.catalog_size.toLocaleString()], ["search.r1", pct(r1 / n, 0)], ["search.r10", pct(r10 / n, 0)], ["search.ms", ms.toFixed(0) + " ms"]]
+      .map(([k, v]) => `<div class="card"><div class="stat">${v}</div><div class="muted small">${t(k)}</div></div>`).join("");
+  }
+  const qEl = document.getElementById("q");
+  const b = browser({
+    listEl: document.getElementById("list"), detailEl: document.getElementById("detail"), items: qs,
+    filter: x => !qEl.value || x.request.toLowerCase().includes(qEl.value.toLowerCase()),
+    label: x => x.request,
+    render: (x, i, n) => `<div class="card">
+      <div class="row small muted"><span class="mono">${esc(x.id)}</span><span class="spacer"></span><span>${x.ms.toFixed(0)} ms</span></div>
+      <p class="request en" dir="auto">${esc(x.request)}</p>
+      <div class="verdict"><span class="chip ${x.rank === 1 ? "ok" : x.rank <= 10 ? "warn" : "bad"}">${t("search.rank", { r: x.rank, n: d.catalog_size })}</span>
+        <span class="muted">${t("answer")}: <span class="mono">${esc(x.gold)}</span></span></div>
+      <ol class="small" style="padding-inline-start:22px">${x.top.map(([k, p, desc]) => `<li style="margin:6px 0"><b class="mono">${esc(k)}</b>${k === x.gold ? " ★" : ""} <span class="chip">${pct(p)}</span><br><span class="muted en-data">${esc(desc)}</span></li>`).join("")}</ol>
+      ${navButtons(i, n)}</div>`,
+  });
+  qEl.addEventListener("input", () => b.redraw());
+  stats(); GH.i18n.onChange(stats);
+})();
+</script>
+</body>
+</html>

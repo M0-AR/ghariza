@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="scores.title">Scores vs OAra · Ghariza</title>
+<meta name="description" content="Ghariza v6 against OAra-Instinct-1.7B on 13 public benchmarks, with 95% intervals.">
+<link rel="stylesheet" href="../css/site.css"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+<header id="appbar"></header>
+<main id="main" class="appmain">
+  <h1 data-i18n="scores.h1">Scores against OAra-Instinct-1.7B</h1>
+  <p class="muted" data-i18n="scores.lead"></p>
+  <div class="grid g4" id="cards" style="margin:16px 0"></div>
+  <details class="help"><summary data-i18n="help.title">How to read this screen</summary><p data-i18n="scores.help"></p></details>
+  <div class="row" style="margin:8px 0"><label class="small"><span data-i18n="filter.result">Result</span>
+    <select id="v"><option value="" data-i18n="filter.any">Any</option><option value="win" data-i18n="scores.win">Clear win</option><option value="tie" data-i18n="scores.tie">No clear difference</option><option value="loss" data-i18n="scores.loss">Clear loss</option></select></label></div>
+  <div class="table-wrap"><table><caption class="small muted" style="padding:8px;text-align:start" data-i18n="scores.caption"></caption>
+    <thead><tr><th data-i18n="col.test">What is tested</th><th class="num">OAra 1.7B</th><th class="num">Ghariza v6</th><th class="num" data-i18n="col.delta">Change</th><th data-i18n="col.verdict">Verdict</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <h2 style="margin-top:28px" data-i18n="scores.hist">How we got here (versions)</h2>
+  <p class="muted small" data-i18n="scores.histlead"></p>
+  <div class="table-wrap"><table><thead id="hh"></thead><tbody id="hb"></tbody></table></div>
+  <p class="foot-note" data-i18n="scores.foot"></p>
+</main>
+</div>
+<script src="../js/strings.js"></script><script src="../js/i18n.js"></script><script src="../js/app.js"></script>
+<script>
+(async function () {
+  const { data, esc, pct, t, fail } = GH;
+  let d; try { d = await data("bench"); } catch (e) { return fail(document.getElementById("rows"), e); }
+  const vEl = document.getElementById("v");
+  const fmt = (m, auc) => m == null ? "–" : auc ? m.value.toFixed(3) : pct(m.value);
+  function draw() {
+    const rows = d.rows.filter(r => !vEl.value || r.verdict === vEl.value);
+    document.getElementById("rows").innerHTML = rows.map(r => {
+      const auc = r.metric.includes("auroc") || r.metric.includes("ndcg");
+      const delta = r.ghariza.value - r.oara.value;
+      const ci = m => m.ci95 ? `<br><span class="muted small">[${pct(m.ci95[0], 0)}–${pct(m.ci95[1], 0)}]</span>` : "";
+      const chip = { win: "ok", loss: "bad", tie: "" }[r.verdict] ?? "";
+      return `<tr><td>${esc(t("m." + r.suite + "." + r.metric) !== "m." + r.suite + "." + r.metric ? t("m." + r.suite + "." + r.metric) : r.label)}<br><span class="mono small muted">${esc(r.suite)} · ${esc(r.metric)}${r.higher_is_better ? "" : " ↓"}</span></td>
+        <td class="num">${fmt(r.oara, auc)}${ci(r.oara)}</td><td class="num"><b>${fmt(r.ghariza, auc)}</b>${ci(r.ghariza)}</td>
+        <td class="num">${(delta >= 0 ? "+" : "") + (auc ? delta.toFixed(3) : (100 * delta).toFixed(1) + " pt")}</td>
+        <td>${r.verdict ? `<span class="chip ${chip}">${t("scores." + r.verdict)}</span>` : `<span class="muted small">${t("scores.noci")}</span>`}</td></tr>`;
+    }).join("");
+    const lat = Object.values(d.latency_p50_ms).filter(x => x).sort((a, b) => a - b);
+    document.getElementById("cards").innerHTML = [[d.clear_wins, "scores.c.wins"], [d.clear_losses, "scores.c.losses"], ["13", "scores.c.suites"], [Math.round(lat[0]) + "–" + Math.round(lat[lat.length - 1]) + " ms", "scores.c.lat"]]
+      .map(([v, k]) => `<div class="card"><div class="stat">${v}</div><div class="muted small">${t(k)}</div></div>`).join("");
+    const hm = d.history_metrics;
+    document.getElementById("hh").innerHTML = `<tr><th data-i18n="col.version"></th>${hm.map(m => `<th class="num">${esc(t("h." + m))}</th>`).join("")}</tr>`;
+    document.getElementById("hb").innerHTML = d.history.map(h => `<tr${h.name === "ghariza-v6" ? ' style="background:var(--brand-soft)"' : ""}><td><b>${esc(h.name)}</b><br><span class="small muted">${esc(t("hist." + h.name))}</span></td>${hm.map(m => `<td class="num">${h[m] == null ? "–" : m.includes("ndcg") ? h[m].toFixed(3) : pct(h[m])}</td>`).join("")}</tr>`).join("");
+    GH.i18n.apply(document.getElementById("hh"));
+  }
+  vEl.addEventListener("change", draw); draw(); GH.i18n.onChange(draw);
+})();
+</script>
+</body>
+</html>

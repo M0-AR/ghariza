@@ -1,0 +1,12 @@
+# Run the model server (Linux + NVIDIA GPU)
+torch>=2.6
+transformers>=5.0
+safetensors>=0.5
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.7
+numpy>=2.0
+# Benchmarks and data building
+pandas>=2.2
+pyarrow>=17
+scikit-learn>=1.5

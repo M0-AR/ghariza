@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem (private)
+    url: https://github.com/M0-AR/ghariza/security/advisories/new
+    about: Security issues and guard bypasses go here, not in a public issue.
+  - name: Try the live demo
+    url: https://m0-ar.github.io/ghariza/
+    about: Recorded real outputs of Ghariza v6, replayed in your browser.

@@ -1,0 +1,1 @@
+{"model":"ghariza-v6","server":{"status":"ok","model":"ghariza","cuda":true},"seed":7,"calib":{"none_cut":0.77,"balanced_acc":0.9523,"n":4000,"acc_at_0.5":0.951,"balanced_acc_k1":0.9564,"balanced_acc_k2":0.9629,"balanced_acc_k3":0.9394,"balanced_acc_k5":1.0,"none_cut_by_k":{"1":0.77,"2":0.39,"3":0.81,"5":0.08},"balanced_acc_by_k":0.9637}}

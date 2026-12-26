@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as described.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. This form is **public**: do not paste secrets, private data or security problems
+        (use https://github.com/M0-AR/ghariza/security/advisories/new for those).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Website (showcase, demo screens, game, quiz)
+        - Model server / API
+        - Benchmarks or training scripts
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Page URL or command, and the exact input if it is a model decision.
+      placeholder: |
+        1. Open ...
+        2. Click ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser or system
+      placeholder: "e.g. Firefox 140 on Windows, or Ubuntu 24.04 + RTX 4090, Python 3.12"

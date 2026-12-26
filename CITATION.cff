@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Ghariza, please cite it as below."
+title: "Ghariza: a fast decision model for AI agents (tool, skill, guard and routing)"
+type: software
+authors:
+  - alias: M0-AR
+version: "6"
+date-released: "2026-12-26"
+license: Apache-2.0
+repository-code: "https://github.com/M0-AR/ghariza"
+url: "https://m0-ar.github.io/ghariza/"
+keywords:
+  - ai-agents
+  - tool-calling
+  - function-calling
+  - prompt-injection
+  - llm-routing
+  - qwen3

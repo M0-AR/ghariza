@@ -1,0 +1,200 @@
+{"id": "multiple_0", "gold": ["triangle_properties.get"], "choice": "triangle_properties.get", "top3": ["triangle_properties.get", "circle_properties.get"], "ok": true}
+{"id": "multiple_1", "gold": ["math.triangle_area_heron"], "choice": "math.triangle_area_heron", "top3": ["math.triangle_area_heron", "math.triangle_area_base_height", "math.circle_area"], "ok": true}
+{"id": "multiple_2", "gold": ["country_info.capital"], "choice": "country_info.capital", "top3": ["country_info.capital", "country_info.population", "country_info.largest_city"], "ok": true}
+{"id": "multiple_3", "gold": ["EuclideanDistance.calculate"], "choice": "EuclideanDistance.calculate", "top3": ["EuclideanDistance.calculate", "angleToXAxis.calculate"], "ok": true}
+{"id": "multiple_4", "gold": ["kinematics.calculate_displacement"], "choice": "kinematics.calculate_displacement", "top3": ["kinematics.calculate_displacement", "kinematics.calculate_final_speed"], "ok": true}
+{"id": "multiple_5", "gold": ["weather.get_by_coordinates_date"], "choice": "weather.get_by_coordinates_date", "top3": ["weather.get_by_coordinates_date", "weather.get_forecast_by_coordinates", "weather.get_by_city_date"], "ok": true}
+{"id": "multiple_6", "gold": ["capacitance_calculator.calculate"], "choice": "capacitance_calculator.calculate", "top3": ["capacitance_calculator.calculate", "resistance_calculator.calculate", "magnetic_field.calculate"], "ok": true}
+{"id": "multiple_7", "gold": ["wildlife_population.assess_growth"], "choice": "wildlife_population.assess_growth", "top3": ["wildlife_population.assess_growth", "ecological_impact.analyze"], "ok": true}
+{"id": "multiple_8", "gold": ["realestate.find_properties"], "choice": "realestate.find_properties", "top3": ["realestate.find_properties", "property_valuation.get"], "ok": true}
+{"id": "multiple_9", "gold": ["calculate_average"], "choice": "calculate_average", "top3": ["calculate_average", "calculate_standard_deviation", "highest_grade"], "ok": true}
+{"id": "multiple_10", "gold": ["database.modify_columns"], "choice": "database.modify_columns", "top3": ["database.modify_columns", "database.create_backup"], "ok": true}
+{"id": "multiple_11", "gold": ["math_roots.quadratic"], "choice": "math_roots.quadratic", "top3": ["math_roots.quadratic", "math.roots.polynomial", "math.roots.cubic"], "ok": true}
+{"id": "multiple_12", "gold": ["corporate_finance.calculate_YOY_growth_rate"], "choice": "corporate_finance.calculate_YOY_growth_rate", "top3": ["corporate_finance.calculate_YOY_growth_rate", "financial_ratios.calculate_ROA", "financial_ratios.calculate_ROE"], "ok": true}
+{"id": "multiple_13", "gold": ["corporate_finance.revenue_forecast"], "choice": "corporate_finance.revenue_forecast", "top3": ["corporate_finance.revenue_forecast", "corporate_finance.product_price"], "ok": true}
+{"id": "multiple_14", "gold": ["finance.property_depreciation"], "choice": "finance.property_depreciation", "top3": ["finance.property_depreciation", "finance.loan_repayment", "finance.inflation_adjustment"], "ok": true}
+{"id": "multiple_15", "gold": ["solarFarm.potential"], "choice": "solarFarm.potential", "top3": ["solarFarm.potential", "windFarm.potential"], "ok": true}
+{"id": "multiple_16", "gold": ["population_genetics.calculate_ne"], "choice": "population_genetics.calculate_ne", "top3": ["population_genetics.calculate_ne", "ecology.calculate_carrying_capacity", "species_distribution_modeling.project_range_shift"], "ok": true}
+{"id": "multiple_17", "gold": ["currency_conversion.get_rate"], "choice": "currency_conversion.get_rate", "top3": ["currency_conversion.get_rate", "currency_conversion.convert", "currency_conversion.get_latest_rate"], "ok": true}
+{"id": "multiple_18", "gold": ["european_history.battle_details"], "choice": "european_history.battle_details", "top3": ["european_history.battle_details", "european_history.war_details", "european_history.leader_info"], "ok": true}
+{"id": "multiple_19", "gold": ["religion_history.get_schisms"], "choice": "religion_history.get_schisms", "top3": ["religion_history.get_schisms", "religion_history.get_reformations", "religion_history.get_councils"], "ok": true}
+{"id": "multiple_20", "gold": ["sculpture_price.calculate"], "choice": "sculpture_price.calculate", "top3": ["sculpture_price.calculate", "sculpture_availability.check", "sculptor_info.get"], "ok": true}
+{"id": "multiple_21", "gold": ["generate_sound_wave"], "choice": "generate_sound_wave", "top3": ["generate_sound_wave", "play_sound_wave"], "ok": true}
+{"id": "multiple_22", "gold": ["sports_data.basketball.most_points_single_game"], "choice": "sports_data.basketball.most_points_single_game", "top3": ["sports_data.basketball.most_points_single_game", "sports_data.basketball.most_points_career", "sports_data.basketball.most_points_single_season"], "ok": true}
+{"id": "multiple_23", "gold": ["basketball.player_stats.get"], "choice": "basketball.player_stats.get", "top3": ["basketball.player_stats.get", "basketball.team_stats.get", "basketball.game_stats.get"], "ok": true}
+{"id": "multiple_24", "gold": ["route_planner.calculate_route"], "choice": "route_planner.calculate_route", "top3": ["route_planner.calculate_route", "chess_club_details.find"], "ok": true}
+{"id": "multiple_25", "gold": ["video_games.store_price"], "choice": "video_games.store_price", "top3": ["video_games.store_price", "video_games.store_currency", "video_games.on_sale"], "ok": true}
+{"id": "multiple_26", "gold": ["game_rewards.get"], "choice": "game_rewards.get", "top3": ["game_rewards.get", "game_missions.list", "game_scores.get"], "ok": true}
+{"id": "multiple_27", "gold": ["maps.shortest_path"], "choice": "maps.shortest_path", "top3": ["maps.shortest_path", "maps.route_times"], "ok": true}
+{"id": "multiple_28", "gold": ["solve.quadratic_equation"], "choice": "solve.quadratic_equation", "top3": ["solve.quadratic_equation", "convert.rgb_to_hex", "perform.string_reverse"], "ok": true}
+{"id": "multiple_29", "gold": ["functions.intersect"], "choice": "functions.intersect", "top3": ["functions.intersect", "functions.zero"], "ok": true}
+{"id": "multiple_30", "gold": ["rectangle.area"], "choice": "rectangle.area", "top3": ["rectangle.area", "triangle.area", "circle.area"], "ok": true}
+{"id": "multiple_31", "gold": ["geometry_rectangle.calculate"], "choice": "geometry_rectangle.calculate", "top3": ["geometry_rectangle.calculate", "geometry_square.calculate", "geometry_circle.calculate"], "ok": true}
+{"id": "multiple_32", "gold": ["geometry.calculate_cone_volume"], "choice": "geometry.calculate_cone_volume", "top3": ["geometry.calculate_cone_volume", "physics.calculate_cone_mass"], "ok": true}
+{"id": "multiple_33", "gold": ["calculate_integral"], "choice": "calculate_integral", "top3": ["calculate_integral", "calculate_derivative"], "ok": true}
+{"id": "multiple_34", "gold": ["math.lcm"], "choice": "math.lcm", "top3": ["math.lcm", "math.gcd", "math.sqrt"], "ok": true}
+{"id": "multiple_35", "gold": ["calculate_gcd"], "choice": "calculate_gcd", "top3": ["calculate_gcd", "calculate_lcm"], "ok": true}
+{"id": "multiple_36", "gold": ["kinematics.calculate_speed_from_rest"], "choice": "kinematics.calculate_speed_from_rest", "top3": ["kinematics.calculate_speed_from_rest", "kinematics.calculate_acceleration"], "ok": true}
+{"id": "multiple_37", "gold": ["kinematics.final_velocity"], "choice": "kinematics.final_velocity", "top3": ["kinematics.final_velocity", "kinematics.distance", "physics.wave_velocity"], "ok": true}
+{"id": "multiple_38", "gold": ["library.search_book"], "choice": "library.search_book", "top3": ["library.search_book", "library.reserve_book"], "ok": true}
+{"id": "multiple_39", "gold": ["ride_hailing.get_rides"], "choice": "ride_hailing.get_rides", "top3": ["ride_hailing.get_rides", "grocery_delivery.order"], "ok": true}
+{"id": "multiple_40", "gold": ["electromagnetism.biot_savart_law"], "choice": "electromagnetism.biot_savart_law", "top3": ["electromagnetism.biot_savart_law", "electromagnetism.ampere_law"], "ok": true}
+{"id": "multiple_41", "gold": ["magnetic_field.calculate"], "choice": "magnetic_field.calculate", "top3": ["magnetic_field.calculate", "electric_field.calculate", "electric_force.calculate"], "ok": true}
+{"id": "multiple_42", "gold": ["calculate_final_temperature"], "choice": "calculate_final_temperature", "top3": ["calculate_final_temperature", "calculate_mass"], "ok": true}
+{"id": "multiple_43", "gold": ["biological.calc_energy"], "choice": "biological.calc_energy", "top3": ["biological.calc_energy", "biological.calc_biomass", "physical.calc_work"], "ok": true}
+{"id": "multiple_44", "gold": ["calculate.weight_in_space"], "choice": "calculate.weight_in_space", "top3": ["calculate.weight_in_space", "unit_conversion.convert", "currency_conversion"], "ok": true}
+{"id": "multiple_45", "gold": ["geology.get_era"], "choice": "geology.get_era", "top3": ["geology.get_era", "history.get_event_date"], "ok": true}
+{"id": "multiple_46", "gold": ["sort_list"], "choice": "sort_list", "top3": ["sort_list", "sum_elements", "filter_list"], "ok": true}
+{"id": "multiple_47", "gold": ["cosine_similarity.calculate"], "choice": "cosine_similarity.calculate", "top3": ["cosine_similarity.calculate", "correlation.calculate"], "ok": true}
+{"id": "multiple_48", "gold": ["library.find_nearby"], "choice": "library.find_nearby", "top3": ["library.find_nearby", "store.find_nearby"], "ok": true}
+{"id": "multiple_49", "gold": ["calc_Compound_Interest"], "choice": "calc_Compound_Interest", "top3": ["calc_Compound_Interest", "calc_Simple_Interest", "future_value"], "ok": true}
+{"id": "multiple_50", "gold": ["house_price_forecast"], "choice": "house_price_forecast", "top3": ["house_price_forecast", "stock_market_forecast", "weather_forecast"], "ok": true}
+{"id": "multiple_51", "gold": ["dice_roll_probability"], "choice": "dice_roll_probability", "top3": ["dice_roll_probability", "flip_coin_probability", "shuffle_card_probability"], "ok": true}
+{"id": "multiple_52", "gold": ["currency_conversion"], "choice": "currency_conversion", "top3": ["currency_conversion", "unit_conversion"], "ok": true}
+{"id": "multiple_53", "gold": ["linear_regression"], "choice": "__none__", "top3": ["random_forest_regression", "linear_regression"], "ok": false}
+{"id": "multiple_54", "gold": ["corporate_finance.dividend_data"], "choice": "corporate_finance.dividend_data", "top3": ["corporate_finance.dividend_data", "stock_market_data"], "ok": true}
+{"id": "multiple_55", "gold": ["stock_forecast"], "choice": "stock_forecast", "top3": ["stock_forecast", "weather_forecast"], "ok": true}
+{"id": "multiple_56", "gold": ["avg_closing_price"], "choice": "avg_closing_price", "top3": ["avg_closing_price", "total_revenue", "volume_traded"], "ok": true}
+{"id": "multiple_57", "gold": ["financial.compound_interest"], "choice": "financial.compound_interest", "top3": ["financial.compound_interest", "financial.simple_interest"], "ok": true}
+{"id": "multiple_58", "gold": ["lawyer.search"], "choice": "lawyer.search", "top3": ["lawyer.search", "doctor.search"], "ok": true}
+{"id": "multiple_59", "gold": ["lawyer_finder"], "choice": "lawyer_finder", "top3": ["lawyer_finder", "car_rental"], "ok": true}
+{"id": "multiple_60", "gold": ["humidity_temperature_forecast"], "choice": "humidity_temperature_forecast", "top3": ["humidity_temperature_forecast", "event_search", "movie_showtimes"], "ok": true}
+{"id": "multiple_61", "gold": ["landscape_architect.find_specialty"], "choice": "landscape_architect.find_specialty", "top3": ["landscape_architect.find_specialty", "home_renovation_expert.find_specialty"], "ok": true}
+{"id": "multiple_62", "gold": ["nature_park.find_nearby"], "choice": "nature_park.find_nearby", "top3": ["nature_park.find_nearby", "restaurant.find_nearby"], "ok": true}
+{"id": "multiple_63", "gold": ["air_quality_forecast"], "choice": "air_quality_forecast", "top3": ["air_quality_forecast", "weather_forecast", "news"], "ok": true}
+{"id": "multiple_64", "gold": ["uv_index.get_future"], "choice": "uv_index.get_future", "top3": ["uv_index.get_future", "rainfall_prediction", "snowfall_prediction"], "ok": true}
+{"id": "multiple_65", "gold": ["geodistance.find"], "choice": "geodistance.find", "top3": ["geodistance.find", "flights.search", "timezones.get_difference"], "ok": true}
+{"id": "multiple_66", "gold": ["traffic_estimate"], "choice": "traffic_estimate", "top3": ["traffic_estimate", "weather_forecast", "calculate_distance"], "ok": true}
+{"id": "multiple_67", "gold": ["translate"], "choice": "translate", "top3": ["translate", "sentiment_analysis", "word_count"], "ok": true}
+{"id": "multiple_68", "gold": ["library.search_books"], "choice": "library.search_books", "top3": ["library.search_books", "openlibrary.books_search", "google.books_search"], "ok": true}
+{"id": "multiple_69", "gold": ["five_factor_model.analyse"], "choice": "five_factor_model.analyse", "top3": ["five_factor_model.analyse", "MBTI.analyse"], "ok": true}
+{"id": "multiple_70", "gold": ["european_history.get_monarchs"], "choice": "european_history.get_monarchs", "top3": ["european_history.get_monarchs", "european_history.get_events", "european_history.get_culture"], "ok": true}
+{"id": "multiple_71", "gold": ["get_population"], "choice": "get_bureau_statistics", "top3": ["get_bureau_statistics", "get_demographics", "get_population"], "ok": false}
+{"id": "multiple_72", "gold": ["us_history.population_by_state_year"], "choice": "us_history.population_by_state_year", "top3": ["us_history.population_by_state_year", "us_economy.gdp_by_state_year"], "ok": true}
+{"id": "multiple_73", "gold": ["religion.get_origin"], "choice": "religion.get_origin", "top3": ["religion.get_origin", "religion.get_core_beliefs"], "ok": true}
+{"id": "multiple_74", "gold": ["art_auction.fetch_artwork_price"], "choice": "art_auction.fetch_artwork_price", "top3": ["art_auction.fetch_artwork_price", "library.search_book"], "ok": true}
+{"id": "multiple_75", "gold": ["paint_color.trends"], "choice": "paint_color.trends", "top3": ["paint_color.trends", "weather_forecast", "house_price_trends"], "ok": true}
+{"id": "multiple_76", "gold": ["sculpture.create_custom"], "choice": "sculpture.create_custom", "top3": ["sculpture.create_custom", "painting.create_custom"], "ok": true}
+{"id": "multiple_77", "gold": ["artwork_search.find"], "choice": "artwork_search.find", "top3": ["artwork_search.find", "tourist_attraction.find", "park_search.find"], "ok": true}
+{"id": "multiple_78", "gold": ["museum_info"], "choice": "museum_info", "top3": ["museum_info", "tourist_spot_info"], "ok": true}
+{"id": "multiple_79", "gold": ["exhibition_info"], "choice": "__none__", "top3": ["exhibition_info", "restaurant_info"], "ok": true}
+{"id": "multiple_80", "gold": ["music_shop.find_nearby"], "choice": "music_shop.find_nearby", "top3": ["music_shop.find_nearby", "gym.find_nearby"], "ok": true}
+{"id": "multiple_81", "gold": ["concert.book_ticket"], "choice": "concert.book_ticket", "top3": ["concert.book_ticket", "festival.book_ticket"], "ok": true}
+{"id": "multiple_82", "gold": ["music.generate"], "choice": "music.generate", "top3": ["music.generate", "audio.generate"], "ok": true}
+{"id": "multiple_83", "gold": ["player_stats.get_all_time_goals"], "choice": "player_stats.get_all_time_goals", "top3": ["player_stats.get_all_time_goals", "team_stats.get_top_scorer", "league_stats.get_top_scorer"], "ok": true}
+{"id": "multiple_84", "gold": ["getTopGoalScorers"], "choice": "getTopGoalScorers", "top3": ["getTopGoalScorers", "getTopAssists"], "ok": true}
+{"id": "multiple_85", "gold": ["soccer_scores.get_scores"], "choice": "soccer_scores.get_scores", "top3": ["soccer_scores.get_scores", "basketball_scores.get_scores"], "ok": true}
+{"id": "multiple_86", "gold": ["BoardGameGeek.recommend"], "choice": "BoardGameGeek.recommend", "top3": ["BoardGameGeek.recommend", "AmazonGameStore.recommend"], "ok": true}
+{"id": "multiple_87", "gold": ["games.update.find"], "choice": "games.update.find", "top3": ["games.update.find", "games.price.find", "games.reviews.find"], "ok": true}
+{"id": "multiple_88", "gold": ["video_games.get_player_count"], "choice": "video_games.get_player_count", "top3": ["video_games.get_player_count", "video_games.get_sales"], "ok": true}
+{"id": "multiple_89", "gold": ["recipe_search"], "choice": "recipe_search", "top3": ["recipe_search", "restaurant_search", "ingredient_replace"], "ok": true}
+{"id": "multiple_90", "gold": ["restaurant.find_group"], "choice": "restaurant.find_group", "top3": ["restaurant.find_group", "events.find_event"], "ok": true}
+{"id": "multiple_91", "gold": ["recipe.find"], "choice": "recipe.find", "top3": ["recipe.find", "restaurant.find"], "ok": true}
+{"id": "multiple_92", "gold": ["walmart.vegan_products"], "choice": "__none__", "top3": ["walmart.vegan_products", "wholefoods.vegan_products", "safeway.vegan_products"], "ok": true}
+{"id": "multiple_93", "gold": ["hotel.book"], "choice": "hotel.book", "top3": ["hotel.book", "car.rental"], "ok": true}
+{"id": "multiple_94", "gold": ["hotel_room_pricing.get"], "choice": "hotel_room_pricing.get", "top3": ["hotel_room_pricing.get", "flight_ticket_pricing.get", "car_rental_pricing.get"], "ok": true}
+{"id": "multiple_95", "gold": ["currency_exchange.convert"], "choice": "currency_exchange.convert", "top3": ["currency_exchange.convert", "unit_conversion.convert"], "ok": true}
+{"id": "multiple_96", "gold": ["solve_quadratic_equation"], "choice": "solve_quadratic_equation", "top3": ["solve_quadratic_equation", "get_stock_info", "portfolio_future_value"], "ok": true}
+{"id": "multiple_97", "gold": ["geometry.area_circle"], "choice": "geometry.area_circle", "top3": ["geometry.area_circle", "plot_sine_wave"], "ok": true}
+{"id": "multiple_98", "gold": ["geometry.circumference"], "choice": "geometry.circumference", "top3": ["geometry.circumference", "get_current_time", "get_earliest_reference"], "ok": true}
+{"id": "multiple_99", "gold": ["calculus.derivative"], "choice": "calculus.derivative", "top3": ["calculus.derivative", "get_personality_traits"], "ok": true}
+{"id": "multiple_100", "gold": ["math.hcf"], "choice": "math.hcf", "top3": ["math.hcf", "music_generator.generate_scale_progression"], "ok": true}
+{"id": "multiple_101", "gold": ["math.gcd"], "choice": "math.gcd", "top3": ["math.gcd", "get_top_cases"], "ok": true}
+{"id": "multiple_102", "gold": ["calculate_displacement"], "choice": "calculate_displacement", "top3": ["calculate_displacement", "poker_game_winner", "musical_scale"], "ok": true}
+{"id": "multiple_103", "gold": ["calculate_final_speed"], "choice": "calculate_final_speed", "top3": ["calculate_final_speed", "get_event_date", "court_case.search"], "ok": true}
+{"id": "multiple_104", "gold": ["get_shortest_driving_distance"], "choice": "get_shortest_driving_distance", "top3": ["get_shortest_driving_distance", "instrument_price.get", "get_scientist_for_discovery"], "ok": true}
+{"id": "multiple_105", "gold": ["calculate_magnetic_field"], "choice": "calculate_magnetic_field", "top3": ["calculate_magnetic_field", "lawsuit_details.find", "concert_booking.book_ticket"], "ok": true}
+{"id": "multiple_106", "gold": ["calculate_electric_field_strength"], "choice": "calculate_electric_field_strength", "top3": ["calculate_electric_field_strength", "mix_paint_color", "group_dynamics.pattern"], "ok": true}
+{"id": "multiple_107", "gold": ["calculate_density"], "choice": "calculate_density", "top3": ["calculate_density", "mix_paint_color"], "ok": true}
+{"id": "multiple_108", "gold": ["calc_heat_capacity"], "choice": "calc_heat_capacity", "top3": ["calc_heat_capacity", "calculate_discounted_cash_flow"], "ok": true}
+{"id": "multiple_109", "gold": ["cellbio.get_proteins"], "choice": "cellbio.get_proteins", "top3": ["cellbio.get_proteins", "mutation_type.find", "find_exhibition"], "ok": true}
+{"id": "multiple_110", "gold": ["mutation_type.find"], "choice": "mutation_type.find", "top3": ["mutation_type.find", "get_collectables_in_season"], "ok": true}
+{"id": "multiple_111", "gold": ["calculate_genotype_frequency"], "choice": "calculate_genotype_frequency", "top3": ["calculate_genotype_frequency", "math.factorial", "find_flute"], "ok": true}
+{"id": "multiple_112", "gold": ["forest_growth_forecast"], "choice": "forest_growth_forecast", "top3": ["forest_growth_forecast", "get_scientist_for_discovery"], "ok": true}
+{"id": "multiple_113", "gold": ["calculate_fitness"], "choice": "calculate_fitness", "top3": ["calculate_fitness", "walmart.purchase", "lawyer.find_nearby"], "ok": true}
+{"id": "multiple_114", "gold": ["prediction.evolution"], "choice": "prediction.evolution", "top3": ["prediction.evolution", "calculate_probability", "modify_painting"], "ok": true}
+{"id": "multiple_115", "gold": ["find_restaurants"], "choice": "find_restaurants", "top3": ["find_restaurants", "get_stock_info", "find_instrument"], "ok": true}
+{"id": "multiple_116", "gold": ["calculate_bmi"], "choice": "calculate_bmi", "top3": ["calculate_bmi", "celebrity_net_worth.get"], "ok": true}
+{"id": "multiple_117", "gold": ["calculate_BMI"], "choice": "calculate_BMI", "top3": ["calculate_BMI", "soccer.get_last_match", "hotel_booking"], "ok": true}
+{"id": "multiple_118", "gold": ["imdb.find_movies_by_actor"], "choice": "imdb.find_movies_by_actor", "top3": ["imdb.find_movies_by_actor", "lawsuits_search", "flight.book"], "ok": true}
+{"id": "multiple_119", "gold": ["database.query"], "choice": "database.query", "top3": ["database.query", "average_batting_score", "probability_of_event"], "ok": true}
+{"id": "multiple_120", "gold": ["light_travel_time"], "choice": "light_travel_time", "top3": ["light_travel_time", "safeway.order", "latest_exchange_rate"], "ok": true}
+{"id": "multiple_121", "gold": ["geometry.area_triangle"], "choice": "geometry.area_triangle", "top3": ["geometry.area_triangle", "science_history.get_invention", "map_service.get_directions"], "ok": true}
+{"id": "multiple_122", "gold": ["run_linear_regression"], "choice": "run_linear_regression", "top3": ["run_linear_regression", "travel_itinerary_generator", "find_recipe"], "ok": true}
+{"id": "multiple_123", "gold": ["calculate_probability"], "choice": "calculate_probability", "top3": ["calculate_probability", "lawsuit_search", "predict_house_price"], "ok": true}
+{"id": "multiple_124", "gold": ["probabilities.calculate_single"], "choice": "probabilities.calculate_single", "top3": ["probabilities.calculate_single", "fetch_DNA_sequence", "math.power"], "ok": true}
+{"id": "multiple_125", "gold": ["run_two_sample_ttest"], "choice": "run_two_sample_ttest", "top3": ["run_two_sample_ttest", "restaurant_search.find_closest", "get_personality_traits"], "ok": true}
+{"id": "multiple_126", "gold": ["t_test"], "choice": "t_test", "top3": ["t_test", "event_finder.find_upcoming", "geometry.area_triangle"], "ok": true}
+{"id": "multiple_127", "gold": ["finance.calculate_quarterly_dividend_per_share"], "choice": "finance.calculate_quarterly_dividend_per_share", "top3": ["finance.calculate_quarterly_dividend_per_share", "movie_details.brief", "mix_paint_color"], "ok": true}
+{"id": "multiple_128", "gold": ["calculate_return_on_equity"], "choice": "calculate_return_on_equity", "top3": ["calculate_return_on_equity", "law_case_search.find_historical", "public_library.find_nearby"], "ok": true}
+{"id": "multiple_129", "gold": ["compound_interest"], "choice": "compound_interest", "top3": ["compound_interest", "lawsuits_search"], "ok": true}
+{"id": "multiple_130", "gold": ["calculate_cagr"], "choice": "calculate_cagr", "top3": ["calculate_cagr", "solve_quadratic", "chess.rating"], "ok": true}
+{"id": "multiple_131", "gold": ["market_performance.get_data"], "choice": "market_performance.get_data", "top3": ["market_performance.get_data", "sports.match_results", "restaurant.find_nearby"], "ok": true}
+{"id": "multiple_132", "gold": ["finance.calculate_future_value"], "choice": "finance.calculate_future_value", "top3": ["finance.calculate_future_value", "mix_paint_color", "create_histogram"], "ok": true}
+{"id": "multiple_133", "gold": ["calculate_mutual_fund_balance"], "choice": "calculate_mutual_fund_balance", "top3": ["calculate_mutual_fund_balance", "geometry.calculate_area_circle"], "ok": true}
+{"id": "multiple_134", "gold": ["crime_record.get_record"], "choice": "crime_record.get_record", "top3": ["crime_record.get_record", "calculate_density", "get_highest_scoring_player"], "ok": true}
+{"id": "multiple_135", "gold": ["get_case_info"], "choice": "get_case_info", "top3": ["get_case_info", "calculate_triangle_area"], "ok": true}
+{"id": "multiple_136", "gold": ["get_crime_rate"], "choice": "get_crime_rate", "top3": ["get_crime_rate", "poker_game_winner"], "ok": true}
+{"id": "multiple_137", "gold": ["lawsuit_search"], "choice": "lawsuit_search", "top3": ["lawsuit_search", "event_finder.find_upcoming", "walmart.check_price"], "ok": true}
+{"id": "multiple_138", "gold": ["legal_case.fetch"], "choice": "legal_case.fetch", "top3": ["legal_case.fetch", "park_information", "calculate_stock_return"], "ok": true}
+{"id": "multiple_139", "gold": ["lawsuit_details.find"], "choice": "lawsuit_details.find", "top3": ["lawsuit_details.find", "get_collectables_in_season", "game_score.highest"], "ok": true}
+{"id": "multiple_140", "gold": ["lawsuits_search"], "choice": "lawsuits_search", "top3": ["lawsuits_search", "hilton_hotel.check_availability"], "ok": true}
+{"id": "multiple_141", "gold": ["lawsuit.check_case"], "choice": "lawsuit.check_case", "top3": ["lawsuit.check_case", "get_protein_sequence", "route.estimate_time"], "ok": true}
+{"id": "multiple_142", "gold": ["weather.humidity_forecast"], "choice": "weather.humidity_forecast", "top3": ["weather.humidity_forecast", "get_team_score"], "ok": true}
+{"id": "multiple_143", "gold": ["calculate_slope_gradient"], "choice": "calculate_slope_gradient", "top3": ["calculate_slope_gradient", "create_player_profile", "concert.find_nearby"], "ok": true}
+{"id": "multiple_144", "gold": ["air_quality"], "choice": "air_quality", "top3": ["air_quality", "sports_ranking"], "ok": true}
+{"id": "multiple_145", "gold": ["calculate_emissions"], "choice": "calculate_emissions", "top3": ["calculate_emissions", "sculpture.get_details", "grocery_store.find_best"], "ok": true}
+{"id": "multiple_146", "gold": ["restaurant.find_nearby"], "choice": "restaurant.find_nearby", "top3": ["restaurant.find_nearby", "ecology_data.precipitation_stats"], "ok": true}
+{"id": "multiple_147", "gold": ["map_service.get_directions"], "choice": "map_service.get_directions", "top3": ["map_service.get_directions", "ecology.get_turtle_population", "convert_currency"], "ok": true}
+{"id": "multiple_148", "gold": ["get_stock_info"], "choice": "get_stock_info", "top3": ["get_stock_info", "get_current_time"], "ok": true}
+{"id": "multiple_149", "gold": ["sentiment_analysis"], "choice": "sentiment_analysis", "top3": ["sentiment_analysis", "hotel_booking", "get_time_difference"], "ok": true}
+{"id": "multiple_150", "gold": ["calculate_neuronal_activity"], "choice": "calculate_neuronal_activity", "top3": ["calculate_neuronal_activity", "grocery_store.find_best", "calculate_displacement"], "ok": true}
+{"id": "multiple_151", "gold": ["social_media_analytics.most_followed"], "choice": "social_media_analytics.most_followed", "top3": ["social_media_analytics.most_followed", "concert_info.get", "calculate_probability"], "ok": true}
+{"id": "multiple_152", "gold": ["history.get_key_events"], "choice": "history.get_key_events", "top3": ["history.get_key_events", "get_sculpture_value"], "ok": true}
+{"id": "multiple_153", "gold": ["get_event_date"], "choice": "get_event_date", "top3": ["get_event_date", "locate_tallest_mountains", "calculate_entropy_change"], "ok": true}
+{"id": "multiple_154", "gold": ["US_president.in_year"], "choice": "US_president.in_year", "top3": ["US_president.in_year", "find_card_in_deck", "update_user_info"], "ok": true}
+{"id": "multiple_155", "gold": ["get_discoverer"], "choice": "get_discoverer", "top3": ["get_discoverer", "museum_working_hours.get", "diabetes_prediction"], "ok": true}
+{"id": "multiple_156", "gold": ["historical_contrib.get_contrib"], "choice": "historical_contrib.get_contrib", "top3": ["historical_contrib.get_contrib", "math.gcd", "music.calculate_note_duration"], "ok": true}
+{"id": "multiple_157", "gold": ["get_earliest_reference"], "choice": "get_earliest_reference", "top3": ["get_earliest_reference", "sports_ranking.get_current"], "ok": true}
+{"id": "multiple_158", "gold": ["religious_history.get_papal_biography"], "choice": "religious_history.get_papal_biography", "top3": ["religious_history.get_papal_biography", "publication_year.find", "board_game_info"], "ok": true}
+{"id": "multiple_159", "gold": ["calculate_paint_needed"], "choice": "calculate_paint_needed", "top3": ["calculate_paint_needed", "prob_dist.binomial", "musical_scale"], "ok": true}
+{"id": "multiple_160", "gold": ["get_sculpture_info"], "choice": "get_sculpture_info", "top3": ["get_sculpture_info", "monarch.getMonarchOfYear", "local_nursery.find"], "ok": true}
+{"id": "multiple_161", "gold": ["find_exhibition"], "choice": "find_exhibition", "top3": ["find_exhibition", "get_sculpture_info", "card_game_probability.calculate"], "ok": true}
+{"id": "multiple_162", "gold": ["analyze_structure"], "choice": "analyze_structure", "top3": ["analyze_structure", "player_statistic"], "ok": true}
+{"id": "multiple_163", "gold": ["metropolitan_museum.get_top_artworks"], "choice": "metropolitan_museum.get_top_artworks", "top3": ["metropolitan_museum.get_top_artworks", "lawsuit_search"], "ok": true}
+{"id": "multiple_164", "gold": ["instrument_price.get"], "choice": "instrument_price.get", "top3": ["instrument_price.get", "get_stock_price", "grocery_store.find_nearby"], "ok": true}
+{"id": "multiple_165", "gold": ["guitar_price.find"], "choice": "guitar_price.find", "top3": ["guitar_price.find", "board_game.chess.get_top_players", "identify_color_rgb"], "ok": true}
+{"id": "multiple_166", "gold": ["concert.search"], "choice": "concert.search", "top3": ["concert.search", "religion.history_info", "team_score.get_latest"], "ok": true}
+{"id": "multiple_167", "gold": ["music_generator.generate_melody"], "choice": "music_generator.generate_melody", "top3": ["music_generator.generate_melody", "get_directions", "calculate_density"], "ok": true}
+{"id": "multiple_168", "gold": ["get_song_lyrics"], "choice": "get_song_lyrics", "top3": ["get_song_lyrics", "get_stock_price", "park_information"], "ok": true}
+{"id": "multiple_169", "gold": ["musical_scale"], "choice": "musical_scale", "top3": ["musical_scale", "walmart.purchase"], "ok": true}
+{"id": "multiple_170", "gold": ["soccer_stat.get_player_stats"], "choice": "soccer_stat.get_player_stats", "top3": ["soccer_stat.get_player_stats", "us_history.get_president", "park_information"], "ok": true}
+{"id": "multiple_171", "gold": ["game_result.get_winner"], "choice": "game_result.get_winner", "top3": ["game_result.get_winner", "poker_probability.full_house"], "ok": true}
+{"id": "multiple_172", "gold": ["sports_db.find_athlete"], "choice": "sports_db.find_athlete", "top3": ["sports_db.find_athlete", "get_traffic_info", "cooking_conversion.convert"], "ok": true}
+{"id": "multiple_173", "gold": ["get_defense_ranking"], "choice": "get_defense_ranking", "top3": ["get_defense_ranking", "array_sort", "calculate_cagr"], "ok": true}
+{"id": "multiple_174", "gold": ["sports_ranking"], "choice": "sports_ranking", "top3": ["sports_ranking", "calculate_compound_interest"], "ok": true}
+{"id": "multiple_175", "gold": ["sports_ranking.get_top_player"], "choice": "sports_ranking.get_top_player", "top3": ["sports_ranking.get_top_player", "find_instrument", "electromagnetic_force"], "ok": true}
+{"id": "multiple_176", "gold": ["sports_team.get_schedule"], "choice": "sports_team.get_schedule", "top3": ["sports_team.get_schedule", "find_card_in_deck", "hotel_booking"], "ok": true}
+{"id": "multiple_177", "gold": ["board_game.chess.get_top_players"], "choice": "board_game.chess.get_top_players", "top3": ["board_game.chess.get_top_players", "get_historical_GDP", "maps.get_distance_duration"], "ok": true}
+{"id": "multiple_178", "gold": ["find_card_in_deck"], "choice": "find_card_in_deck", "top3": ["find_card_in_deck", "local_nursery.find", "currency_exchange.convert"], "ok": true}
+{"id": "multiple_179", "gold": ["poker_probability.full_house"], "choice": "poker_probability.full_house", "top3": ["poker_probability.full_house", "hospital.locate", "find_recipe"], "ok": true}
+{"id": "multiple_180", "gold": ["game_stats.fetch_player_statistics"], "choice": "game_stats.fetch_player_statistics", "top3": ["game_stats.fetch_player_statistics", "flight.book", "event_finder.find_upcoming"], "ok": true}
+{"id": "multiple_181", "gold": ["soccer.get_last_match"], "choice": "soccer.get_last_match", "top3": ["soccer.get_last_match", "building.get_dimensions", "plot_sine_wave"], "ok": true}
+{"id": "multiple_182", "gold": ["multiplayer_game_finder"], "choice": "multiplayer_game_finder", "top3": ["multiplayer_game_finder", "send_email", "calculate_area_under_curve"], "ok": true}
+{"id": "multiple_183", "gold": ["recipe_info.get_calories"], "choice": "recipe_info.get_calories", "top3": ["recipe_info.get_calories", "get_stock_price", "get_team_ranking"], "ok": true}
+{"id": "multiple_184", "gold": ["recipe_search"], "choice": "recipe_search", "top3": ["recipe_search", "detailed_weather_forecast", "get_time_difference"], "ok": true}
+{"id": "multiple_185", "gold": ["restaurant_search.find_closest"], "choice": "restaurant_search.find_closest", "top3": ["restaurant_search.find_closest", "board_game.chess.get_top_players"], "ok": true}
+{"id": "multiple_186", "gold": ["find_recipe"], "choice": "find_recipe", "top3": ["find_recipe", "science_history.get_discovery_details"], "ok": true}
+{"id": "multiple_187", "gold": ["whole_foods.check_price"], "choice": "whole_foods.check_price", "top3": ["whole_foods.check_price", "geometry.area_circle", "find_recipes"], "ok": true}
+{"id": "multiple_188", "gold": ["grocery_store.find_best"], "choice": "grocery_store.find_best", "top3": ["grocery_store.find_best", "psych_research.get_preference", "sentiment_analysis"], "ok": true}
+{"id": "multiple_189", "gold": ["timezone.convert"], "choice": "timezone.convert", "top3": ["timezone.convert", "calculate_emission_savings"], "ok": true}
+{"id": "multiple_190", "gold": ["book_hotel"], "choice": "book_hotel", "top3": ["book_hotel", "currency_converter", "get_stock_price"], "ok": true}
+{"id": "multiple_191", "gold": ["book_hotel"], "choice": "book_hotel", "top3": ["book_hotel", "random.normalvariate", "get_personality_traits"], "ok": true}
+{"id": "multiple_192", "gold": ["currency_conversion.convert"], "choice": "currency_conversion.convert", "top3": ["currency_conversion.convert", "calculate_displacement", "calc_absolute_pressure"], "ok": true}
+{"id": "multiple_193", "gold": ["maps.get_distance_duration"], "choice": "maps.get_distance_duration", "top3": ["maps.get_distance_duration", "restaurant.find_nearby", "math.factorial"], "ok": true}
+{"id": "multiple_194", "gold": ["get_museum_hours"], "choice": "get_museum_hours", "top3": ["get_museum_hours", "discoverer.get", "lawsuit.check_case"], "ok": true}
+{"id": "multiple_195", "gold": ["calc_heat_capacity"], "choice": "calc_heat_capacity", "top3": ["calc_heat_capacity", "get_lawsuit_details", "get_team_rank"], "ok": true}
+{"id": "multiple_196", "gold": ["cellbio.get_proteins"], "choice": "cellbio.get_proteins", "top3": ["cellbio.get_proteins", "locate_tallest_mountains", "calculate_electric_field"], "ok": true}
+{"id": "multiple_197", "gold": ["mutation_type.find"], "choice": "mutation_type.find", "top3": ["mutation_type.find", "walmart.purchase", "find_restaurants"], "ok": true}
+{"id": "multiple_198", "gold": ["calculate_genotype_frequency"], "choice": "calculate_genotype_frequency", "top3": ["calculate_genotype_frequency", "science_history.get_invention", "get_highest_scoring_player"], "ok": true}
+{"id": "multiple_199", "gold": ["forest_growth_forecast"], "choice": "forest_growth_forecast", "top3": ["forest_growth_forecast", "db_fetch_records"], "ok": true}
