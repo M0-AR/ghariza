@@ -34,7 +34,7 @@ one fast call:
 | Which **model** should answer? | small and fast, or large |
 
 **Why it matters for a business.** Shorter prompts and fewer wrong actions mean lower cost and fewer support
-mistakes; the guard closes the most common way agents get hijacked. It runs on your own GPU, so requests never
+mistakes; the guard closes the most common way agents get hijacked. It runs on your own GPU (or CPU), so requests never
 leave your machine, and it is Apache-2.0, so you can ship it in commercial products.
 
 **Proof.** Tested head-to-head against OAra-Instinct-1.7B on 13 public benchmark suites with the same harness:
@@ -57,7 +57,7 @@ leave your machine, and it is Apache-2.0, so you can ship it in commercial produ
 | Model router (including where it is weak) | [web/app/route.html](https://m0-ar.github.io/ghariza/web/app/route.html) | a browser |
 | All scores vs OAra, with 95% intervals | [web/app/scores.html](https://m0-ar.github.io/ghariza/web/app/scores.html) | a browser |
 | Arabic version | [preview.html?lang=ar](https://m0-ar.github.io/ghariza/preview.html?lang=ar) | a browser |
-| Your own text through the real model | [web/app/api.html](https://m0-ar.github.io/ghariza/web/app/api.html) → run locally | NVIDIA GPU |
+| Your own text through the real model | [web/app/api.html](https://m0-ar.github.io/ghariza/web/app/api.html) → run locally | NVIDIA GPU, or CPU |
 
 The website replays **540 answers recorded from the real model** (`scripts/record_demo.py`); nothing on it is made up.
 To run the model on your own requests, three steps:
@@ -250,7 +250,10 @@ about 350 ms for a 2,000-skill search, 17–26 ms for guard and route.
 
 ## 🔧 Run, rebuild, test
 
-**Requirements:** Linux, Python 3.12, an NVIDIA GPU with about 6 GB free (tested on an RTX 3090).
+**Requirements:** Linux, Python 3.12, an NVIDIA GPU with about 6 GB free (tested on an RTX 3090). No GPU? The server
+falls back to the CPU (`--device cpu`): it needs about 9 GB of free RAM and gives the same decisions, only slower. On 4
+cores of an i7-14700F, the recorded website requests took a median of 0.24 s (router) to 4.2 s (16-skill choice) each,
+against 15 to 64 ms on the GPU, and all 57 decisions were identical.
 
 ```bash
 pip install -r requirements.txt
@@ -324,14 +327,14 @@ preview.html        the showcase page; index.html redirects to it
   skills), so compare with published numbers only on the same setting.
 - **Three training sources state no licence** (see [LICENSE-DATA.md](LICENSE-DATA.md)). Check them before
   commercial use, or retrain without them.
-- **The website is a replay.** It cannot run the model on new text; that needs a GPU.
+- **The website is a replay.** It cannot run the model on new text; that needs the local server (GPU, or CPU).
 
 ## 🗺️ Roadmap
 
 - Raise "no tool" accuracy on real chatty requests without losing tool accuracy (more real conversational data).
 - A routing signal beyond the prompt (for example, the small model's own confidence).
 - Arabic training and test data.
-- A smaller distilled version that runs on CPU.
+- A smaller distilled version that is fast on a CPU.
 - Optional authentication and batching in the server.
 
 ## 📜 License
